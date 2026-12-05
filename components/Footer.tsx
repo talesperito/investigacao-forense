@@ -1,4 +1,5 @@
 import { Link } from '@/i18n/routing';
+import NextLink from 'next/link';
 import { Linkedin, Instagram, Mail, BookOpen } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -121,6 +122,10 @@ export default function Footer() {
               <Link href="/cursos" className="text-gray-400 hover:text-white transition-colors duration-200">
                 {t('courses')}
               </Link>
+              {/* Rota fora do next-intl: NextLink, não o Link localizado. */}
+              <NextLink href="/mentoria-pcmg" className="text-gray-400 hover:text-white transition-colors duration-200">
+                {t('mentoriaPcmg')}
+              </NextLink>
             </nav>
           </div>
         </div>

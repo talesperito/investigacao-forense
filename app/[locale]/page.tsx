@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import { Link } from '@/i18n/routing';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import MentoriaPcmgDestaque from '@/components/MentoriaPcmgDestaque';
 import { getTranslations } from 'next-intl/server';
 
 const ptHomeUrl = 'https://www.investigacaoforense.com/';
@@ -66,6 +67,7 @@ const organizationSchema = {
 
 export default function HomePage() {
   const t = useTranslations('Home');
+  const locale = useLocale();
 
   return (
     <>
@@ -282,6 +284,15 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Mentoria Plano Tático: só na versão em português (a mentoria é só em PT). */}
+      {locale === 'pt' ? (
+        <section className="py-20 px-4 bg-white border-t border-slate-200">
+          <div className="max-w-5xl mx-auto">
+            <MentoriaPcmgDestaque variante="home" />
+          </div>
+        </section>
+      ) : null}
 
       <section className="py-24 px-4 bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600">
         <div className="max-w-4xl mx-auto text-center">

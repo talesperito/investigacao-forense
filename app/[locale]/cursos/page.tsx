@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from 'next';
+import MentoriaPcmgDestaque from '@/components/MentoriaPcmgDestaque';
 
 const pageUrl = 'https://www.investigacaoforense.com/cursos';
 const ogImage = 'https://www.investigacaoforense.com/tales.PNG';
@@ -92,6 +93,9 @@ export default function CursosPage() {
 
       <section className="px-8 py-16">
         <div className="max-w-4xl mx-auto">
+          <div className="mb-8">
+            <MentoriaPcmgDestaque />
+          </div>
           <div className="grid grid-cols-1 gap-8">
             {courses.map((course) => (
               <article key={course.title} className="rounded-lg p-8 transition border border-gray-700 bg-gray-900/50 hover:border-blue-500">

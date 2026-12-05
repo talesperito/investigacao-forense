@@ -32,8 +32,20 @@ function isGonePath(pathname: string) {
   return gonePrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 
+// Mentoria Plano Tático (app/mentoria-pcmg): rota própria, fora do sistema de idiomas.
+// Sem isto o next-intl reescreve /mentoria-pcmg para /pt/mentoria-pcmg e a página dá 404.
+const MENTORIA_DIR = '/mentoria-pcmg';
+
+function isMentoriaPath(pathname: string) {
+  return pathname === MENTORIA_DIR || pathname.startsWith(`${MENTORIA_DIR}/`);
+}
+
 export default function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname.replace(/\/+$/, '') || '/';
+
+  if (isMentoriaPath(pathname)) {
+    return NextResponse.next();
+  }
 
   if (isGonePath(pathname)) {
     return new NextResponse('Gone', { status: 410 });
