@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cargos, type CargoSlug } from '../_data/cargos';
-import { pricing } from '../_data/pricing';
+import { Cronograma } from '../_components/cronograma';
 import { site } from '../_data/site';
 import { RodapeMarca, WhatsAppFlutuante } from '../_components/ui';
 import {
@@ -61,8 +61,9 @@ export default async function PaginaCargo({ params }: { params: Promise<{ cargo:
       <main>
         <Hero cargo={cargo} />
         <FaixaAutoridade />
+        <Cronograma />
         <Apresentacao cargo={cargo} />
-        <Planos cargo={cargo} planos={pricing[cargo.slug]} />
+        <Planos cargo={cargo} />
         <RaioX cargo={cargo} />
         <Transparencia />
         <Diferenciais />

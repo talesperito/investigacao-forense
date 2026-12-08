@@ -21,6 +21,7 @@ import {
   diferenciais,
   ePraVoce,
   faq,
+  faqPreVenda,
   formatosMaterial,
   heroSub,
   manifesto,
@@ -35,7 +36,9 @@ import {
   resumo,
   rotina,
 } from '../_data/conteudo';
-import { formatarBRL, inclusoEmTodos, type Plano } from '../_data/pricing';
+import { formatarBRL, inclusoEmTodos, planosVigentes, type PlanoVigente } from '../_data/pricing';
+import { chamadaDaPreVenda, faseDaPreVenda, preVenda, type Fase } from '../_data/preVenda';
+import { PrecoNormalRiscado, SeloPreVenda } from './cronograma';
 import { site, whatsappUrl } from '../_data/site';
 import DiasAteEdital from './DiasAteEdital';
 import { Brasao, Secao, SeloPendente, Titulo } from './ui';
@@ -60,6 +63,7 @@ export function MenuTopo({ cargo }: { cargo: Cargo }) {
   return (
     <BarraTopo
       itens={[
+        ...(faseDaPreVenda() === 'encerrada' ? [] : [{ href: '#cronograma', rotulo: 'Cronograma' }]),
         { href: '#planos', rotulo: 'Planos' },
         { href: '#simulado', rotulo: 'Teste grátis' },
         { href: '#metodo', rotulo: 'Método' },
@@ -193,6 +197,7 @@ export function Hero({ cargo }: { cargo: Cargo }) {
         </h1>
 
         <Lead className="mt-7">{heroSub(cargo.nome)}</Lead>
+        <SeloPreVenda className="mt-7" />
 
         <div className="mt-9 flex flex-col items-center">
           <p className="pt-drop-in pt-gold font-display text-8xl leading-none sm:text-9xl">{formatarNumero(cargo.vagas)}</p>
@@ -299,8 +304,15 @@ export function MolduraVideo({ url, className = '' }: { url: string; className?:
 
 /* ---------- Planos ---------- */
 
-function CardPlano({ plano, cargo, destaque }: { plano: Plano; cargo: Cargo; destaque: boolean }) {
-  const href = plano.checkoutUrl || whatsappUrl(`Olá! Quero o plano de ${plano.nome} da mentoria para ${cargo.nome} PCMG.`);
+function CardPlano({ plano, cargo, destaque, fase }: { plano: PlanoVigente; cargo: Cargo; destaque: boolean; fase: Fase }) {
+  const aviso = fase === 'antes';
+  const href =
+    plano.checkoutUrl ||
+    whatsappUrl(
+      aviso
+        ? `Olá! Quero ser avisado da abertura da pré-venda de ${cargo.nome} PCMG (${plano.nome}).`
+        : `Olá! Quero o plano de ${plano.nome} da mentoria para ${cargo.nome} PCMG.`,
+    );
 
   return (
     <div
@@ -320,6 +332,14 @@ function CardPlano({ plano, cargo, destaque }: { plano: Plano; cargo: Cargo; des
       <p className="mt-2 text-base text-pt-muted">{plano.resumo}</p>
 
       <div className="my-7 border-y border-white/[0.07] py-6">
+        {plano.parcelaDepois ? (
+          <>
+            <PrecoNormalRiscado parcela={plano.parcelaDepois} />
+            <p className="mb-1 mt-3 text-sm font-bold text-pt-gold-light">
+              Na pré-venda, até {preVenda.ultimoDiaExibicao}
+            </p>
+          </>
+        ) : null}
         {plano.parcelamento ? (
           <>
             <p className="text-base text-pt-muted">{plano.parcelamento.vezes}x de</p>
@@ -332,30 +352,48 @@ function CardPlano({ plano, cargo, destaque }: { plano: Plano; cargo: Cargo; des
         )}
         {plano.precoVista ? (
           <p className="mt-3 text-base text-pt-muted">
-            ou {formatarBRL(plano.precoVista)} à vista
+            ou {plano.vistaDepois ? <s className="mr-1.5 decoration-[#e0533d]">{formatarBRL(plano.vistaDepois)}</s> : null}
+            {formatarBRL(plano.precoVista)} à vista
+          </p>
+        ) : null}
+        {plano.parcelaDepois ? (
+          <p className="mt-4 rounded-lg border border-pt-red/60 bg-pt-red-deep/30 px-3 py-2 text-base text-white">
+            A partir de {preVenda.inicioCompleto} o desconto acaba:{' '}
+            <span className="whitespace-nowrap font-bold">12x de {formatarBRL(plano.parcelaDepois)}</span>
           </p>
         ) : null}
       </div>
 
+      {plano.acessoAte ? (
+        <p className="mb-6 text-base text-white">
+          Acesso imediato, válido até <strong className="text-pt-gold-light">{plano.acessoAte}</strong>
+        </p>
+      ) : null}
+
       <a href={href} target="_blank" rel="noopener noreferrer" className={`${destaque ? 'pt-btn' : 'pt-btn-ghost'} mt-auto w-full text-lg`}>
-        Garantir {plano.meses} meses <ArrowUpRight className="h-5 w-5" aria-hidden />
+        {aviso ? `Avise-me em ${preVenda.abreExibicao}` : `Garantir ${plano.meses} meses`} <ArrowUpRight className="h-5 w-5" aria-hidden />
       </a>
     </div>
   );
 }
 
-export function Planos({ cargo, planos }: { cargo: Cargo; planos: Plano[] }) {
+export function Planos({ cargo }: { cargo: Cargo }) {
+  const fase = faseDaPreVenda();
+  const planos = planosVigentes(cargo.slug, fase);
   return (
     <Secao id="planos" alternada>
       <div className="flex flex-col items-center">
         <p className="pt-pill uppercase">Planos · {cargo.nome}</p>
         <Titulo branco="Escolha o seu" dourado="tempo de acesso" className="mt-5 text-6xl sm:text-7xl" />
         <Lead>O conteúdo é o mesmo nos dois planos. Muda só por quanto tempo você fica com tudo liberado.</Lead>
+        {fase !== 'encerrada' ? (
+          <p className="mt-5 text-center text-base font-bold text-pt-gold-light">{chamadaDaPreVenda(fase)}</p>
+        ) : null}
       </div>
 
       <div className="mx-auto mt-16 grid max-w-4xl gap-6 md:grid-cols-2">
         {planos.map((p) => (
-          <CardPlano key={p.id} plano={p} cargo={cargo} destaque={!!p.selo} />
+          <CardPlano key={p.id} plano={p} cargo={cargo} destaque={!!p.selo} fase={fase} />
         ))}
       </div>
 
@@ -369,6 +407,14 @@ export function Planos({ cargo, planos }: { cargo: Cargo; planos: Plano[] }) {
             </li>
           ))}
         </ul>
+        {fase !== 'encerrada' ? (
+          <p className="mt-5 border-t border-white/[0.07] pt-4 text-base text-pt-silver">
+            Na pré-venda, videoaulas e materiais entram aos poucos e ficam completos em {preVenda.inicioCompleto}.{' '}
+            <a href="#cronograma" className="text-pt-gold-light underline underline-offset-4">
+              Ver o cronograma
+            </a>
+          </p>
+        ) : null}
       </div>
     </Secao>
   );
@@ -669,6 +715,11 @@ export function Material({ cargo }: { cargo: Cargo }) {
     <Secao id="material" alternada>
       <Titulo branco="O arsenal" dourado="da sua preparação" className="text-6xl sm:text-7xl" />
       <Lead>Tudo o que você precisa para a prova de {cargo.nome}, organizado por disciplina e pelos tópicos do edital.</Lead>
+      {faseDaPreVenda() !== 'encerrada' ? (
+        <p className="mt-4 text-center text-base font-semibold text-pt-gold-light">
+          Os materiais são liberados aos poucos e ficam completos em {preVenda.inicioCompleto}, com revisão contínua conforme a legislação.
+        </p>
+      ) : null}
 
       <div className="mx-auto mt-14 grid max-w-5xl gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
@@ -802,7 +853,7 @@ export function Qualificacao() {
 /* ---------- FAQ ---------- */
 
 export function Faq({ cargo }: { cargo: Cargo }) {
-  return <ListaFaq itens={faq(cargo.nome, site.concurso.previsaoEditalExibicao)} />;
+  return <ListaFaq itens={[...faqPreVenda(faseDaPreVenda()), ...faq(cargo.nome, site.concurso.previsaoEditalExibicao)]} />;
 }
 
 export function ListaFaq({

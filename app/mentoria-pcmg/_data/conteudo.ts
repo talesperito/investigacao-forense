@@ -5,6 +5,8 @@
 // em `emBreve`, separado e sem data (CDC, art. 30: a oferta obriga quem vende).
 // Situação conferida com o projeto da plataforma em 04/12/2026.
 
+import { preVenda, type Fase } from './preVenda';
+
 export const pilares = [
   {
     titulo: 'Questões inéditas comentadas',
@@ -199,6 +201,26 @@ export const ePraVoce = [
 export const origem = [
   'As questões mostram o que a banca cobra. Os números mostram onde você está errando. O mentor ajusta o caminho quando a rotina aperta. É essa combinação que transforma horas de estudo em pontos na prova.',
 ];
+
+// Perguntas da pré-venda: entram no topo do FAQ enquanto ela não encerra.
+export const faqPreVenda = (fase: Fase) =>
+  fase === 'encerrada'
+    ? []
+    : [
+        {
+          pergunta: 'Como funciona a pré-venda?',
+          resposta: `Ela vai de ${preVenda.abreExibicao} a ${preVenda.ultimoDiaExibicao}, com ${preVenda.desconto}% de desconto. Você entra na plataforma assim que a compra é aprovada. Alguns materiais já estarão disponíveis e os demais são liberados aos poucos, até ficarem completos em ${preVenda.inicioCompleto}. A revisão é contínua, acompanhando as mudanças na legislação.`,
+        },
+        {
+          pergunta: 'Quando começa a contar o prazo do meu plano?',
+          resposta: `Para quem compra na pré-venda, em ${preVenda.inicioCompleto}. O plano de 3 meses vale até ${preVenda.acessoAte['3m']} e o de 6 meses, até ${preVenda.acessoAte['6m']}. O período antes disso não é descontado.`,
+        },
+        {
+          pergunta: 'O roteiro de estudos da Fase 1 é personalizado?',
+          resposta:
+            'Não. É um roteiro semanal preparado pelo mentor para cada cargo, usando o material já disponível. Cronograma personalizado está em desenvolvimento e não faz parte da oferta.',
+        },
+      ];
 
 export const faq = (cargo: string, previsaoEdital: string) => [
   {

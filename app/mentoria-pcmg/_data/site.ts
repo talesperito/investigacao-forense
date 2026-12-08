@@ -56,15 +56,15 @@ export const site = {
     // Destaque principal da seção (aprovação de 2003). Números informados pelo Tales em 05/12/2026.
     destaque: {
       numero: '42',
-      linha: 'peritos nomeados para 135 vagas',
-      texto: 'Concurso para Perito Criminal da PCMG de 2003: sobraram vagas. Tales foi um dos aprovados.',
+      linha: 'aprovados para 135 vagas',
+      texto: 'Concurso para Perito Criminal da PCMG de 2003: só 42 passaram, todos foram nomeados e sobraram vagas. Tales foi um deles.',
     } as { numero: string; linha: string; texto: string } | null,
     // Três frentes da trajetória, lado a lado abaixo da foto no computador.
     bio: [
       {
         titulo: 'Na perícia',
         texto:
-          'Perito criminal da Polícia Civil de Minas Gerais há 22 anos. Entrou pelo concurso de 2003, um dos mais difíceis da história da perícia mineira: eram 135 vagas e só 42 candidatos chegaram ao cargo. Também foi aprovado em outros concursos da área, entre eles o de Perito Criminal Federal.',
+          'Perito criminal da Polícia Civil de Minas Gerais há 22 anos. Entrou pelo concurso de 2003, um dos mais difíceis da história da perícia mineira: eram 135 vagas e só 42 candidatos passaram. Todos foram nomeados, e ainda sobraram vagas. Também foi aprovado em outros concursos da área, entre eles o de Perito Criminal Federal.',
       },
       {
         titulo: 'Em sala de aula',
@@ -82,10 +82,10 @@ export const site = {
 
   // Dados dos termos e da política de privacidade. Vazio = destaque "[preencher]" na página.
   legal: {
-    responsavel: '', // TODO: nome completo (pessoa física)
-    email: '', // TODO: e-mail de contato
-    atualizacao: '', // TODO: data da aprovação, ex.: '5 de dezembro de 2026'
-    hospedagemPlataforma: '', // TODO: empresa e país do servidor da plataforma, ex.: 'Hostinger (servidor em ...)'
+    responsavel: 'Tales Giuliano Vieira', // pessoa física; CPF não é publicado (decisão do Tales)
+    email: 'mentoriaplanotatico@gmail.com',
+    atualizacao: '8 de dezembro de 2026',
+    hospedagemPlataforma: 'Hostinger (servidor no Brasil)',
   },
 
   concurso: {

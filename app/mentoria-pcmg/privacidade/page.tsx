@@ -41,7 +41,7 @@ const dados = [
     tempo: '30 dias',
   },
   {
-    dado: 'Suas respostas às questões, o tempo de cada resposta, a área escolhida e o seu desempenho',
+    dado: 'Suas respostas às questões, o tempo de cada resposta, a área escolhida, as aulas que você marcou como assistidas e o seu desempenho',
     para: 'Oferecer o estudo e mostrar o seu progresso',
     base: 'Execução de contrato',
     tempo: 'Enquanto a conta existir, mesmo depois de um reembolso',
@@ -143,7 +143,10 @@ export default function Privacidade() {
           <strong>Vercel:</strong> hospedagem das páginas de apresentação da mentoria.
         </li>
         <li>
-          <strong>Cloudflare:</strong> endereços do site e encaminhamento dos e-mails enviados ao contato.
+          <strong>Cloudflare:</strong> endereços do site.
+        </li>
+        <li>
+          <strong>Google (Gmail):</strong> recebe os e-mails que você enviar para o contato.
         </li>
         <li>
           <strong>WhatsApp:</strong> se você nos chamar por lá, a conversa segue as regras do próprio WhatsApp.
@@ -183,7 +186,8 @@ export default function Privacidade() {
         dizendo o que você quer. Respondemos em até 15 dias.
       </p>
       <p>
-        Se você pedir a exclusão da conta, apagamos o seu e-mail, a senha, as sessões e as suas respostas. Os dados da compra
+        Se você pedir a exclusão da conta, apagamos o seu e-mail, a senha, as sessões, as suas respostas e as aulas marcadas como
+        assistidas. Os dados da compra
         ficam guardados só pelo tempo exigido por lei, como explicado acima.
       </p>
 

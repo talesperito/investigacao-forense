@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { faqHub } from './_data/conteudo';
+import { faqHub, faqPreVenda } from './_data/conteudo';
+import { faseDaPreVenda } from './_data/preVenda';
+import { Cronograma } from './_components/cronograma';
 import { site } from './_data/site';
 import { RodapeMarca, WhatsAppFlutuante } from './_components/ui';
 import { BarraTopo, FaixaAutoridade, Garantia, ListaFaq } from './_components/vendas';
@@ -21,6 +23,7 @@ export default function EntradaPlanoTatico() {
       <BarraTopo
         itens={[
           { href: '#carreiras', rotulo: 'Carreiras' },
+          ...(faseDaPreVenda() === 'encerrada' ? [] : [{ href: '#cronograma', rotulo: 'Cronograma' }]),
           { href: '#apresentacao', rotulo: 'Apresentação' },
           { href: '#simulado', rotulo: 'Teste grátis' },
           { href: '#mentor', rotulo: 'Mentor' },
@@ -30,13 +33,17 @@ export default function EntradaPlanoTatico() {
       <main>
         <HeroHub />
         <FaixaAutoridade />
+        <Cronograma />
         <ApresentacaoHub />
         <Plataforma />
         <Mentor cta={{ href: '#carreiras', texto: 'Escolher a minha carreira' }} />
         <SimuladoGratis alternada />
         <CarreirasLadoALado />
         <Garantia />
-        <ListaFaq itens={faqHub(site.concurso.previsaoEditalExibicao)} alternada={false} />
+        <ListaFaq
+          itens={[...faqPreVenda(faseDaPreVenda()), ...faqHub(site.concurso.previsaoEditalExibicao)]}
+          alternada={false}
+        />
         <ChamadaFinalHub />
       </main>
       <RodapeMarca frase="Estude com plano" />

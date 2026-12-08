@@ -6,6 +6,9 @@ import { site } from './_data/site';
 // Layout raiz próprio do Plano Tático: nada do site Investigação Forense
 // (menu, rodapé, cookies, pixel) é carregado aqui.
 
+// A pré-venda muda preços e textos por data: as páginas são refeitas de hora em hora.
+export const revalidate = 3600;
+
 const bebas = Bebas_Neue({
   weight: '400',
   subsets: ['latin'],
