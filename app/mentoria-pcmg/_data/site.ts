@@ -2,7 +2,7 @@
 
 // Plataforma do aluno (projeto separado, VPS). Vazio enquanto o domínio não existe.
 // TODO: 'https://planotatico.investigacaoforense.com' (preencher quando a plataforma estiver no ar)
-const APP_URL = '';
+const APP_URL = 'https://planotatico.investigacaoforense.com';
 const BASE = '/mentoria-pcmg';
 
 export const site = {
