@@ -1,12 +1,12 @@
 // ÚNICO lugar onde ficam preços e links de checkout da mentoria.
-// Valor null = a página mostra "valor em breve". Parcelamento: sempre 12x.
+// Valor null = a página mostra "valor em breve". Parcelamento: sempre 12x sem juros.
 // checkoutUrl vazio = o botão leva para o WhatsApp com o plano escolhido na mensagem.
-// Links de CHECKOUT da Hotmart (pay.hotmart.com/...?off=...), não a página de vendas dela: o visitante
-// já viu a oferta na LP. São 6 links: 3 cargos × 2 planos (preço normal). Na pré-venda, a LP acrescenta
-// o cupom (ver `cupomDaPreVenda` em preVenda.ts); não há ofertas separadas.
+// Links de pagamento da Hotmart (pay.hotmart.com/...): 6 links, 3 cargos × 2 planos, preço cheio.
+// Use-os EXATAMENTE como estão, sem parâmetros: o link não aplica o cupom. Na pré-venda o comprador
+// digita o cupom no checkout (ver `preVenda` em preVenda.ts); não há ofertas separadas.
 
 import type { CargoSlug } from './cargos';
-import { comCupom, preVenda, type Fase } from './preVenda';
+import { preVenda, type Fase } from './preVenda';
 
 export type Plano = {
   id: '3m' | '6m';
@@ -17,32 +17,36 @@ export type Plano = {
   precoVista: number | null;
   parcelamento: { vezes: number; valorParcela: number } | null;
   checkoutUrl: string;
-  /** Preço com desconto (decisão de 08/12/2026): à vista = 12 × parcela. */
-  preVenda: { vista: number; parcela: number };
+  /** Valor APROXIMADO com o cupom da pré-venda (quem calcula o valor final é a Hotmart, no checkout). */
+  comCupom: { vista: number; parcela: number };
 };
 
-/** Plano já com o preço que vale na data. */
+/** Plano já com o que vale na data. `precoVista` e `parcelamento` são sempre o preço cheio. */
 export type PlanoVigente = Plano & {
-  /** Preço normal, cobrado depois da pré-venda (aparece riscado nela); null fora dela. */
-  parcelaDepois: number | null;
-  vistaDepois: number | null;
+  /** Valores com o cupom, só durante a pré-venda; null fora dela. */
+  cupom: { vista: number; parcela: number } | null;
   /** Fim do acesso para quem compra na pré-venda; null fora dela. */
   acessoAte: string | null;
 };
 
-type Valores = { vista: number; parcela: number; pre: number };
+type Valores = { vista: number; parcela: number };
 /** Links de checkout do cargo: um por plano. */
 type LinksDoCargo = { tres: string; seis: string };
 
-// TODO: colar os 6 links da Hotmart (Perito Criminal e Médico-Legista são produtos separados).
-const linksVazios = (): LinksDoCargo => ({ tres: '', seis: '' });
+// Perito Criminal e Médico-Legista são produtos separados da Hotmart, com links próprios.
+const links: Record<CargoSlug, LinksDoCargo> = {
+  investigador: { tres: 'https://pay.hotmart.com/R109004382X', seis: 'https://pay.hotmart.com/G109017238W' },
+  'perito-criminal': { tres: 'https://pay.hotmart.com/J109017469S', seis: 'https://pay.hotmart.com/U109017690F' },
+  'medico-legista': { tres: 'https://pay.hotmart.com/X109017974B', seis: 'https://pay.hotmart.com/V109018232H' },
+};
 
-const precoPreVenda = (parcela: number) => ({
-  parcela,
-  vista: Math.round(parcela * 1200) / 100,
-});
+/** Valor aproximado com o cupom: desconto sobre o preço cheio; parcela = valor / 12. */
+const comDesconto = (vistaCheia: number) => {
+  const vista = Math.round(vistaCheia * (100 - preVenda.desconto)) / 100;
+  return { vista, parcela: Math.round((vista / 12) * 100) / 100 };
+};
 
-function planos(tres: Valores, seis: Valores, links: LinksDoCargo): Plano[] {
+function planos(tres: Valores, seis: Valores, urls: LinksDoCargo): Plano[] {
   return [
     {
       id: '3m',
@@ -51,8 +55,8 @@ function planos(tres: Valores, seis: Valores, links: LinksDoCargo): Plano[] {
       resumo: 'Ritmo acelerado para quem quer encarar a reta final em sprint.',
       precoVista: tres.vista,
       parcelamento: { vezes: 12, valorParcela: tres.parcela },
-      checkoutUrl: links.tres,
-      preVenda: precoPreVenda(tres.pre),
+      checkoutUrl: urls.tres,
+      comCupom: comDesconto(tres.vista),
     },
     {
       id: '6m',
@@ -62,35 +66,32 @@ function planos(tres: Valores, seis: Valores, links: LinksDoCargo): Plano[] {
       selo: 'Recomendado',
       precoVista: seis.vista,
       parcelamento: { vezes: 12, valorParcela: seis.parcela },
-      checkoutUrl: links.seis,
-      preVenda: precoPreVenda(seis.pre),
+      checkoutUrl: urls.seis,
+      comCupom: comDesconto(seis.vista),
     },
   ];
 }
 
 // Perito Criminal e Médico-Legista têm os mesmos valores, mas cada um tem os seus links.
 const valoresPeritoMedico = [
-  { vista: 496.92, parcela: 41.41, pre: 28.99 },
-  { vista: 597, parcela: 49.75, pre: 34.83 },
+  { vista: 496.92, parcela: 41.41 },
+  { vista: 597, parcela: 49.75 },
 ] as const;
 
 export const pricing: Record<CargoSlug, Plano[]> = {
-  investigador: planos({ vista: 417, parcela: 34.75, pre: 24.33 }, { vista: 537, parcela: 44.75, pre: 31.33 }, linksVazios()),
-  'perito-criminal': planos(...valoresPeritoMedico, linksVazios()),
-  'medico-legista': planos(...valoresPeritoMedico, linksVazios()),
+  investigador: planos({ vista: 417, parcela: 34.75 }, { vista: 537, parcela: 44.75 }, links.investigador),
+  'perito-criminal': planos(...valoresPeritoMedico, links['perito-criminal']),
+  'medico-legista': planos(...valoresPeritoMedico, links['medico-legista']),
 };
 
 export function planosVigentes(slug: CargoSlug, fase: Fase): PlanoVigente[] {
   return pricing[slug].map((p) => {
-    if (fase === 'encerrada') return { ...p, parcelaDepois: null, vistaDepois: null, acessoAte: null };
+    if (fase === 'encerrada') return { ...p, cupom: null, acessoAte: null };
     return {
       ...p,
-      precoVista: p.preVenda.vista,
-      parcelamento: { vezes: 12, valorParcela: p.preVenda.parcela },
-      // Antes da abertura, ou sem cupom definido, não há checkout: o botão leva ao WhatsApp.
-      checkoutUrl: fase === 'aberta' ? comCupom(p.checkoutUrl) : '',
-      parcelaDepois: p.parcelamento?.valorParcela ?? null,
-      vistaDepois: p.precoVista,
+      cupom: p.comCupom,
+      // Antes da abertura não há checkout: o botão leva ao WhatsApp. Depois, vai à Hotmart, sem parâmetros.
+      checkoutUrl: fase === 'aberta' ? p.checkoutUrl : '',
       acessoAte: preVenda.acessoAte[p.id],
     };
   });

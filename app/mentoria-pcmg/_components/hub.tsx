@@ -16,10 +16,10 @@ import { MolduraVideo } from './vendas';
 
 const hrefCargo = (c: Cargo) => `${site.base}/${c.slug}`;
 
-/** Plano mais barato do cargo: base do "a partir de". */
+/** Plano mais barato do cargo: base do "a partir de". `cupom` só existe durante a pré-venda. */
 function aPartirDe(c: Cargo) {
   const p = planosVigentes(c.slug, faseDaPreVenda())[0];
-  return { vista: p.precoVista, parcela: p.parcelamento, vistaNormal: p.vistaDepois, parcelaNormal: p.parcelaDepois };
+  return { vista: p.precoVista, parcela: p.parcelamento, cupom: p.cupom };
 }
 
 function Lead({ children, className = '' }: { children: React.ReactNode; className?: string }) {
@@ -94,16 +94,16 @@ export function HeroHub() {
                   </span>
                   {preco.parcela ? (
                     <span className="mt-4 border-t border-white/[0.08] pt-4 text-base text-pt-silver">
-                      <span className="block">
-                        {preco.parcelaNormal ? 'Mentoria na pré-venda, a partir de' : 'Mentoria a partir de'}
-                      </span>
-                      {preco.parcelaNormal ? <PrecoNormalRiscado parcela={preco.parcelaNormal} className="mt-2" /> : null}
+                      <span className="block">{preco.cupom ? 'Pré-venda, a partir de' : 'Mentoria a partir de'}</span>
+                      {preco.cupom ? <PrecoNormalRiscado parcela={preco.parcela.valorParcela} className="mt-2" /> : null}
                       <strong className="mt-1 block whitespace-nowrap font-display text-4xl font-normal leading-none text-white">
-                        {preco.parcela.vezes}x de {formatarBRL(preco.parcela.valorParcela)}
+                        {preco.cupom
+                          ? `≈ ${preco.parcela.vezes}x de ${formatarBRL(preco.cupom.parcela)}`
+                          : `${preco.parcela.vezes}x de ${formatarBRL(preco.parcela.valorParcela)}`}
                       </strong>
-                      {preco.parcelaNormal ? (
+                      {preco.cupom ? (
                         <span className="mt-2 block text-sm text-pt-muted">
-                          A partir de {preVenda.inicioCompleto} vale o preço riscado.
+                          Com o cupom {preVenda.cupom}, até {preVenda.ultimoDiaExibicao}.
                         </span>
                       ) : null}
                     </span>
@@ -184,24 +184,26 @@ export function CarreirasLadoALado() {
       valor: (c) => `até ${formatarBRL(c.carreira.vencimentoInicial + beneficios.totalMensal)} por mês`,
     },
     {
-      rotulo: faseDaPreVenda() === 'encerrada' ? 'Mentoria a partir de' : 'Pré-venda a partir de',
+      rotulo: faseDaPreVenda() === 'encerrada' ? 'Mentoria a partir de' : 'Com o cupom da pré-venda, a partir de',
       valor: (c) => {
         const p = aPartirDe(c);
-        return p.parcela ? (
+        if (!p.parcela) return 'valor em breve';
+        return (
           <>
-            {p.parcelaNormal ? <PrecoNormalRiscado parcela={p.parcelaNormal} className="mb-1" /> : null}
+            {p.cupom ? <PrecoNormalRiscado parcela={p.parcela.valorParcela} className="mb-1" /> : null}
             <span className="font-display text-3xl leading-none text-white">
-              {p.parcela.vezes}x {formatarBRL(p.parcela.valorParcela)}
+              {p.cupom
+                ? `≈ ${p.parcela.vezes}x ${formatarBRL(p.cupom.parcela)}`
+                : `${p.parcela.vezes}x ${formatarBRL(p.parcela.valorParcela)}`}
             </span>
             {p.vista ? (
               <span className="block text-sm text-pt-muted">
-                ou {p.vistaNormal ? <s className="mr-1 decoration-[#e0533d]">{formatarBRL(p.vistaNormal)}</s> : null}
-                {formatarBRL(p.vista)} à vista
+                {p.cupom
+                  ? `ou ≈ ${formatarBRL(p.cupom.vista)} à vista (cheio: ${formatarBRL(p.vista)})`
+                  : `ou ${formatarBRL(p.vista)} à vista`}
               </span>
             ) : null}
           </>
-        ) : (
-          'valor em breve'
         );
       },
     },
@@ -276,7 +278,7 @@ export function CarreirasLadoALado() {
 
       <p className="mx-auto mt-5 max-w-3xl text-center text-sm text-pt-muted">
         {faseDaPreVenda() !== 'encerrada'
-          ? `Preço de pré-venda até ${preVenda.ultimoDiaExibicao}. A partir de ${preVenda.inicioCompleto} vale o preço normal, riscado acima. `
+          ? `Pré-venda até ${preVenda.ultimoDiaCompleto}: ${preVenda.desconto}% de desconto digitando o cupom ${preVenda.cupom} no campo “Cupom de desconto”, na página de pagamento (o botão de compra não aplica o cupom sozinho). Valores com o cupom são aproximados; a Hotmart calcula o total no pagamento. Depois da pré-venda vale o preço cheio, riscado acima. `
           : ''}
         Remuneração e benefícios são referências públicas da carreira e podem mudar com o novo edital.
       </p>

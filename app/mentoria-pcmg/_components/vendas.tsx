@@ -37,8 +37,9 @@ import {
   rotina,
 } from '../_data/conteudo';
 import { formatarBRL, inclusoEmTodos, planosVigentes, type PlanoVigente } from '../_data/pricing';
-import { chamadaDaPreVenda, faseDaPreVenda, preVenda, type Fase } from '../_data/preVenda';
-import { PrecoNormalRiscado, SeloPreVenda } from './cronograma';
+import { chamadaDaPreVenda, faseDaPreVenda, instrucaoCupom, preVenda, type Fase } from '../_data/preVenda';
+import CupomPreVenda from './CupomPreVenda';
+import { SeloPreVenda } from './cronograma';
 import { site, whatsappUrl } from '../_data/site';
 import DiasAteEdital from './DiasAteEdital';
 import { Brasao, Secao, SeloPendente, Titulo } from './ui';
@@ -332,36 +333,33 @@ function CardPlano({ plano, cargo, destaque, fase }: { plano: PlanoVigente; carg
       <p className="mt-2 text-base text-pt-muted">{plano.resumo}</p>
 
       <div className="my-7 border-y border-white/[0.07] py-6">
-        {plano.parcelaDepois ? (
+        {plano.cupom ? (
           <>
-            <PrecoNormalRiscado parcela={plano.parcelaDepois} />
-            <p className="mb-1 mt-3 text-sm font-bold text-pt-gold-light">
-              Na pré-venda, até {preVenda.ultimoDiaExibicao}
+            <p className="text-sm font-bold text-pt-gold-light">
+              Com o cupom {preVenda.cupom} ({preVenda.desconto}%)
             </p>
+            <p className="mt-1 text-base text-pt-muted">≈ {plano.parcelamento?.vezes ?? 12}x sem juros de</p>
+            <p className="font-display text-7xl leading-none text-white">{formatarBRL(plano.cupom.parcela)}</p>
+            <p className="mt-3 text-base text-pt-muted">ou ≈ {formatarBRL(plano.cupom.vista)} à vista</p>
+            <p className="mt-2 text-sm text-pt-muted">Valor aproximado: a Hotmart calcula o total no pagamento.</p>
+            {plano.parcelamento && plano.precoVista ? (
+              <p className="mt-4 border-t border-white/[0.07] pt-4 text-base text-pt-silver">
+                <span className="font-semibold text-white">Preço cheio:</span> {plano.parcelamento.vezes}x sem juros de{' '}
+                {formatarBRL(plano.parcelamento.valorParcela)}, ou {formatarBRL(plano.precoVista)} à vista
+              </p>
+            ) : null}
           </>
-        ) : null}
-        {plano.parcelamento ? (
+        ) : plano.parcelamento ? (
           <>
-            <p className="text-base text-pt-muted">{plano.parcelamento.vezes}x de</p>
+            <p className="text-base text-pt-muted">{plano.parcelamento.vezes}x sem juros de</p>
             <p className="font-display text-7xl leading-none text-white">{formatarBRL(plano.parcelamento.valorParcela)}</p>
+            {plano.precoVista ? <p className="mt-3 text-base text-pt-muted">ou {formatarBRL(plano.precoVista)} à vista</p> : null}
           </>
         ) : (
           <p className="font-display text-6xl leading-none text-white/80">
             R$ —<SeloPendente>valor em breve</SeloPendente>
           </p>
         )}
-        {plano.precoVista ? (
-          <p className="mt-3 text-base text-pt-muted">
-            ou {plano.vistaDepois ? <s className="mr-1.5 decoration-[#e0533d]">{formatarBRL(plano.vistaDepois)}</s> : null}
-            {formatarBRL(plano.precoVista)} à vista
-          </p>
-        ) : null}
-        {plano.parcelaDepois ? (
-          <p className="mt-4 rounded-lg border border-pt-red/60 bg-pt-red-deep/30 px-3 py-2 text-base text-white">
-            A partir de {preVenda.inicioCompleto} o desconto acaba:{' '}
-            <span className="whitespace-nowrap font-bold">12x de {formatarBRL(plano.parcelaDepois)}</span>
-          </p>
-        ) : null}
       </div>
 
       {plano.acessoAte ? (
@@ -370,9 +368,20 @@ function CardPlano({ plano, cargo, destaque, fase }: { plano: PlanoVigente; carg
         </p>
       ) : null}
 
+      {plano.cupom && !aviso ? (
+        <div className="mb-5">
+          <CupomPreVenda />
+        </div>
+      ) : null}
+
       <a href={href} target="_blank" rel="noopener noreferrer" className={`${destaque ? 'pt-btn' : 'pt-btn-ghost'} mt-auto w-full text-lg`}>
         {aviso ? `Avise-me em ${preVenda.abreExibicao}` : `Garantir ${plano.meses} meses`} <ArrowUpRight className="h-5 w-5" aria-hidden />
       </a>
+      {!aviso ? (
+        <p className="mt-3 text-center text-sm leading-relaxed text-pt-muted">
+          Compre com um e-mail que você acesse: o acesso e o link de senha vão para ele.
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -387,7 +396,13 @@ export function Planos({ cargo }: { cargo: Cargo }) {
         <Titulo branco="Escolha o seu" dourado="tempo de acesso" className="mt-5 text-6xl sm:text-7xl" />
         <Lead>O conteúdo é o mesmo nos dois planos. Muda só por quanto tempo você fica com tudo liberado.</Lead>
         {fase !== 'encerrada' ? (
-          <p className="mt-5 text-center text-base font-bold text-pt-gold-light">{chamadaDaPreVenda(fase)}</p>
+          <>
+            <p className="mt-5 text-center text-base font-bold text-pt-gold-light">{chamadaDaPreVenda(fase)}</p>
+            <p className="mx-auto mt-2 max-w-2xl text-center text-base leading-relaxed text-white">
+              Desconto de {preVenda.desconto}% na pré-venda: {instrucaoCupom.charAt(0).toLowerCase()}
+              {instrucaoCupom.slice(1)} Válido até {preVenda.ultimoDiaCompleto}.
+            </p>
+          </>
         ) : null}
       </div>
 
@@ -396,6 +411,10 @@ export function Planos({ cargo }: { cargo: Cargo }) {
           <CardPlano key={p.id} plano={p} cargo={cargo} destaque={!!p.selo} fase={fase} />
         ))}
       </div>
+
+      <p className="mx-auto mt-6 max-w-4xl text-center text-base leading-relaxed text-pt-silver">
+        Cada plano libera só a mentoria de {cargo.nome}: não é combo com os outros cargos. Parcelamento em até 12x sem juros no cartão.
+      </p>
 
       <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/[0.07] bg-black/30 p-6 sm:p-8">
         <p className="font-display text-3xl uppercase tracking-[0.03em] text-white">Nos dois planos você recebe</p>

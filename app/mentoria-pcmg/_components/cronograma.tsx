@@ -8,7 +8,7 @@ import { Secao, Titulo } from './ui';
 // Tudo o que está listado aqui vira obrigação de entrega (CDC art. 30).
 
 const marcos = [
-  { data: preVenda.abreExibicao, titulo: 'Pré-venda abre', texto: `${preVenda.desconto}% de desconto nos planos.` },
+  { data: preVenda.abreExibicao, titulo: 'Pré-venda abre', texto: `${preVenda.desconto}% de desconto com o cupom ${preVenda.cupom}.` },
   { data: `até ${preVenda.ultimoDiaExibicao}`, titulo: 'Fase 1: Aquecimento', texto: 'Ritmo mais leve, com o material já publicado.' },
   { data: preVenda.inicioCompleto, titulo: 'Fase 2: Preparação completa', texto: 'Todo o material e ritmo firme.' },
   { data: '31/03', titulo: 'Edital previsto', texto: 'Cerca de 60 dias depois do início da Fase 2.' },
@@ -40,14 +40,17 @@ const fases = [
   },
 ];
 
-// O preço riscado é o preço normal, que passa a valer em 01/02: o texto ao lado diz isso,
-// para não parecer um preço que já foi cobrado. Ele precisa mesmo ser cobrado a partir da data.
+// Preço cheio riscado + selo com o desconto: usado nos cartões compactos da entrada. O preço cheio
+// continua legível (é o que o checkout mostra antes de o cupom ser digitado) e o selo diz que o
+// desconto vem do cupom, nunca do link.
 export function PrecoNormalRiscado({ parcela, className = '' }: { parcela: number; className?: string }) {
   return (
     <span className={`flex flex-wrap items-center gap-x-2 gap-y-1 ${className}`}>
-      <span className="sr-only">Preço normal: </span>
+      <span className="sr-only">Preço cheio: </span>
       <s className="whitespace-nowrap text-lg text-pt-muted decoration-[#e0533d] decoration-2">12x de {formatarBRL(parcela)}</s>
-      <span className="rounded-full bg-pt-gold px-2.5 py-0.5 text-sm font-extrabold text-pt-base">-{preVenda.desconto}%</span>
+      <span className="rounded-full bg-pt-gold px-2.5 py-0.5 text-sm font-extrabold text-pt-base">
+        -{preVenda.desconto}% com o cupom
+      </span>
     </span>
   );
 }

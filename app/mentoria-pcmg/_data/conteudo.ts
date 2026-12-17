@@ -5,7 +5,7 @@
 // em `emBreve`, separado e sem data (CDC, art. 30: a oferta obriga quem vende).
 // Situação conferida com o projeto da plataforma em 04/12/2026.
 
-import { preVenda, type Fase } from './preVenda';
+import { instrucaoCupom, preVenda, type Fase } from './preVenda';
 
 export const pilares = [
   {
@@ -209,7 +209,11 @@ export const faqPreVenda = (fase: Fase) =>
     : [
         {
           pergunta: 'Como funciona a pré-venda?',
-          resposta: `Ela vai de ${preVenda.abreExibicao} a ${preVenda.ultimoDiaExibicao}, com ${preVenda.desconto}% de desconto. Você entra na plataforma assim que a compra é aprovada. Alguns materiais já estarão disponíveis e os demais são liberados aos poucos, até ficarem completos em ${preVenda.inicioCompleto}. A revisão é contínua, acompanhando as mudanças na legislação.`,
+          resposta: `Ela vai de ${preVenda.abreExibicao} a ${preVenda.ultimoDiaExibicao}, com ${preVenda.desconto}% de desconto para quem usa o cupom ${preVenda.cupom} (veja “Como uso o cupom?”). Você entra na plataforma assim que a compra é aprovada. Alguns materiais já estarão disponíveis e os demais são liberados aos poucos, até ficarem completos em ${preVenda.inicioCompleto}. A revisão é contínua, acompanhando as mudanças na legislação.`,
+        },
+        {
+          pergunta: 'Como uso o cupom?',
+          resposta: `${instrucaoCupom} O botão de compra leva ao pagamento na Hotmart, mas não aplica o cupom sozinho: se você não digitar o código, paga o preço cheio. O desconto é de ${preVenda.desconto}% e o cupom vale até ${preVenda.ultimoDiaCompleto}, às 23:59 (horário de Brasília), em todos os planos. O valor final é calculado pela Hotmart depois que você digita o código.`,
         },
         {
           pergunta: 'Quando começa a contar o prazo do meu plano?',
@@ -239,7 +243,7 @@ export const faq = (cargo: string, previsaoEdital: string) => [
   {
     pergunta: 'Como recebo o acesso?',
     resposta:
-      'A compra é feita pela Hotmart. Assim que o pagamento é aprovado, você recebe no e-mail usado na compra um link para criar a sua senha e entrar na plataforma.',
+      'A compra é feita pela Hotmart, com um e-mail que você acesse: é para ele que vão o acesso e o link de senha. Assim que o pagamento é aprovado, você recebe nesse e-mail um link para criar a sua senha e entrar na plataforma Plano Tático. As videoaulas ficam na Hotmart.',
   },
   {
     pergunta: 'Sou iniciante. Consigo acompanhar?',
@@ -342,7 +346,7 @@ export const faqHub = (previsaoEdital: string) => [
   {
     pergunta: 'Como funciona o pagamento?',
     resposta:
-      'Pela Hotmart, em pagamento único, à vista ou parcelado no cartão em até 12 vezes. Não há mensalidade nem renovação automática. Com o pagamento aprovado, o acesso chega no e-mail usado na compra.',
+      'Pela Hotmart, em pagamento único, à vista ou parcelado no cartão em até 12 vezes sem juros. Não há mensalidade nem renovação automática. Com o pagamento aprovado, o acesso chega no e-mail usado na compra, por isso use um e-mail que você acesse.',
   },
   {
     pergunta: 'E se eu me arrepender?',
