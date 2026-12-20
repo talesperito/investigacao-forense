@@ -28,7 +28,7 @@ export const site = {
 
   // Vídeo da página de entrada (/mentoria-pcmg): apresentação geral da mentoria.
   // URL de embed (YouTube/Vimeo). Vazio = espaço reservado "em breve".
-  videoApresentacao: '',
+  videoApresentacao: 'https://www.youtube.com/embed/Xj0_-isKXa8',
 
   links: {
     instagram: 'https://www.instagram.com/plano.tatico/',

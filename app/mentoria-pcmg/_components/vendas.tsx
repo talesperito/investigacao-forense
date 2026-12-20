@@ -39,6 +39,7 @@ import {
 import { formatarBRL, inclusoEmTodos, planosVigentes, type PlanoVigente } from '../_data/pricing';
 import { chamadaDaPreVenda, faseDaPreVenda, instrucaoCupom, preVenda, type Fase } from '../_data/preVenda';
 import CupomPreVenda from './CupomPreVenda';
+import VideoYouTube from './VideoYouTube';
 import { SeloPreVenda } from './cronograma';
 import { site, whatsappUrl } from '../_data/site';
 import DiasAteEdital from './DiasAteEdital';
@@ -284,14 +285,7 @@ export function MolduraVideo({ url, className = '' }: { url: string; className?:
   return (
     <div className={`pt-card relative mx-auto aspect-video w-full max-w-4xl overflow-hidden rounded-2xl ${className}`}>
       {url ? (
-        <iframe
-          src={url}
-          title="Apresentação do Plano Tático"
-          className="absolute inset-0 h-full w-full"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          loading="lazy"
-        />
+        <VideoYouTube url={url} titulo="Apresentação do Plano Tático" className="absolute inset-0 h-full w-full" />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_center,rgba(139,30,15,0.28),transparent_70%)]">
           <PlayCircle className="h-16 w-16 text-pt-gold/80" strokeWidth={1.25} aria-hidden />

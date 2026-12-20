@@ -58,7 +58,7 @@ export const cargos: Record<CargoSlug, Cargo> = {
     nome: 'Investigador',
     nomeOficial: 'Investigador de Polícia',
     vagas: 2403,
-    videoUrl: '',
+    videoUrl: 'https://www.youtube.com/embed/Xj0_-isKXa8',
     arquivosGratuitos: arquivosPadrao,
     carreira: {
       vencimentoInicial: 5620.58,
@@ -94,7 +94,7 @@ export const cargos: Record<CargoSlug, Cargo> = {
     nome: 'Perito Criminal',
     nomeOficial: 'Perito Criminal',
     vagas: 144,
-    videoUrl: '',
+    videoUrl: 'https://www.youtube.com/embed/Xj0_-isKXa8',
     arquivosGratuitos: arquivosPadrao,
     carreira: {
       vencimentoInicial: 17038.84,
@@ -122,7 +122,7 @@ export const cargos: Record<CargoSlug, Cargo> = {
     nome: 'Médico-Legista',
     nomeOficial: 'Médico-Legista',
     vagas: 33,
-    videoUrl: '',
+    videoUrl: 'https://www.youtube.com/embed/Xj0_-isKXa8',
     arquivosGratuitos: arquivosPadrao,
     carreira: {
       vencimentoInicial: 17038.84,
