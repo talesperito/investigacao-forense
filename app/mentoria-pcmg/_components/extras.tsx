@@ -151,7 +151,7 @@ export function EmBreve() {
         <Info className="mt-0.5 h-5 w-5 shrink-0 text-pt-gold-light" aria-hidden />
         <p>{emBreve.aviso}</p>
       </div>
-      <ul className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {emBreve.itens.map((i) => (
           <li key={i.titulo} className="rounded-2xl border border-dashed border-white/15 p-6">
             <p className="inline-flex items-center gap-2 font-display text-2xl uppercase tracking-[0.02em] text-white/85">

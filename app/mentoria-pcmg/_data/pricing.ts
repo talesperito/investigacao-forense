@@ -103,7 +103,6 @@ export const inclusoEmTodos = [
   'Questões organizadas pelos tópicos do edital',
   'Simulados completos e personalizados',
   'Correção que explica o seu erro e mostra onde focar',
-  'Tutor IA para dúvidas a qualquer hora',
   'Videoaulas em parte dos tópicos do edital',
   'Painel de desempenho por disciplina',
   'Contato direto com o mentor pelo WhatsApp',

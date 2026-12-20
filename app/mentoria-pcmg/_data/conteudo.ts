@@ -19,8 +19,8 @@ export const pilares = [
     ancora: '#plataforma',
   },
   {
-    titulo: 'Mentor e tutor IA',
-    texto: 'Mentor no seu WhatsApp para ajustar a rota e tutor IA para tirar dúvidas a qualquer hora.',
+    titulo: 'Mentor no WhatsApp',
+    texto: 'Mentor no seu WhatsApp para ajustar a rota, o ritmo e as prioridades do seu estudo.',
     ancora: '#mentor',
   },
 ];
@@ -73,9 +73,9 @@ export const diferenciais = [
   },
   {
     icone: 'message',
-    titulo: 'Mentor e tutor IA',
+    titulo: 'Mentor no WhatsApp',
     texto:
-      'Nada de fila de suporte. Você fala com o mentor pelo WhatsApp para ajustar a estratégia, o ritmo e as prioridades, e tira dúvidas a qualquer hora com o tutor IA.',
+      'Nada de fila de suporte. Você fala com o mentor pelo WhatsApp para ajustar a estratégia, o ritmo e as prioridades e tirar as suas dúvidas.',
   },
 ];
 
@@ -147,7 +147,6 @@ export const formatosMaterial = [
   'Questões organizadas pelos tópicos do edital',
   'Simulados completos e personalizados',
   'Correção que explica o seu erro e mostra onde focar',
-  'Tutor IA para dúvidas a qualquer hora',
   'Videoaulas em parte dos tópicos do edital',
   'Painel com desempenho por disciplina',
   'Questões por dia, sequência de dias e recorde pessoal',
@@ -159,6 +158,7 @@ export const emBreve = {
   aviso:
     'Estas funcionalidades estão em desenvolvimento, ainda sem data de lançamento, e não fazem parte do que é entregue na compra. Compre pelo que já existe hoje.',
   itens: [
+    { titulo: 'Tutor IA', texto: 'Um assistente para tirar dúvidas de estudo a qualquer hora.' },
     { titulo: 'Cronograma personalizado', texto: 'Plano de estudos calculado pela sua rotina e pela data da prova.' },
     { titulo: 'Revisão programada', texto: 'O conteúdo volta no momento certo, antes de você esquecer.' },
     { titulo: 'Apostilas em PDF', texto: 'Material de leitura com bizus e lei seca comentada.' },
@@ -245,7 +245,7 @@ export const faq = (cargo: string, previsaoEdital: string) => [
   {
     pergunta: 'O que está incluído na compra?',
     resposta:
-      'Questões inéditas comentadas alternativa por alternativa, organizadas pelos tópicos do edital, simulados com correção que explica os seus erros e mostra onde focar, tutor IA, painel de desempenho por disciplina, videoaulas em parte dos tópicos e contato com o mentor pelo WhatsApp, pelo período do plano escolhido.',
+      'Questões inéditas comentadas alternativa por alternativa, organizadas pelos tópicos do edital, simulados com correção que explica os seus erros e mostra onde focar, painel de desempenho por disciplina, videoaulas em parte dos tópicos e contato com o mentor pelo WhatsApp, pelo período do plano escolhido.',
   },
   faqVideoaulas,
   {
@@ -265,7 +265,7 @@ export const faq = (cargo: string, previsaoEdital: string) => [
   {
     pergunta: 'As funcionalidades em desenvolvimento estão incluídas?',
     resposta:
-      'Não. Cronograma personalizado, revisão programada e apostilas estão em desenvolvimento, sem data, e não fazem parte da oferta atual. A compra inclui o que está em "Nos dois planos você recebe".',
+      'Não. Tutor IA, cronograma personalizado, revisão programada e apostilas estão em desenvolvimento, sem data, e não fazem parte da oferta atual. A compra inclui o que está em "Nos dois planos você recebe".',
   },
   {
     pergunta: 'E se o conteúdo mudar quando o edital sair?',
@@ -319,7 +319,7 @@ export const comparativo = {
     },
     {
       criterio: 'Dúvidas',
-      valores: ['Grupos e fóruns', 'Fórum ou plantão marcado', 'Mentor no WhatsApp e tutor IA'],
+      valores: ['Grupos e fóruns', 'Fórum ou plantão marcado', 'Mentor no WhatsApp'],
     },
     {
       criterio: 'Foco',
