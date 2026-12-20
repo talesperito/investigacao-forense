@@ -41,6 +41,7 @@ import {
 import { formatarBRL, inclusoEmTodos, planosVigentes, type PlanoVigente } from '../_data/pricing';
 import { chamadaDaPreVenda, explicacaoPreVenda, faseDaPreVenda, preVenda } from '../_data/preVenda';
 import CupomPreVenda from './CupomPreVenda';
+import LinkCompra from './LinkCompra';
 import VideoYouTube from './VideoYouTube';
 import { SeloPreVenda } from './cronograma';
 import { site, whatsappUrl } from '../_data/site';
@@ -365,12 +366,27 @@ function CardPlano({ plano, cargo, destaque }: { plano: PlanoVigente; cargo: Car
         </div>
       ) : null}
 
-      <a href={href} target="_blank" rel="noopener noreferrer" className={`${destaque ? 'pt-btn' : 'pt-btn-ghost'} mt-auto w-full text-lg`}>
+      <LinkCompra
+        href={href}
+        className={`${destaque ? 'pt-btn' : 'pt-btn-ghost'} mt-auto w-full text-lg`}
+        dadosEvento={
+          plano.checkoutUrl
+            ? {
+                content_name: `Mentoria ${cargo.nome} PCMG: ${plano.nome}`,
+                content_category: 'mentoria-pcmg',
+                content_ids: [`${cargo.slug}-${plano.id}`],
+                content_type: 'product',
+                currency: 'BRL',
+                ...((plano.cupom?.vista ?? plano.precoVista) != null ? { value: plano.cupom?.vista ?? plano.precoVista } : {}),
+              }
+            : undefined
+        }
+      >
         <span className="whitespace-nowrap">
           Quero minha vaga<span className="sr-only"> ({plano.meses} meses)</span>
         </span>{' '}
         <ArrowUpRight className="h-5 w-5" aria-hidden />
-      </a>
+      </LinkCompra>
       <p className="mt-3 text-center text-sm leading-relaxed text-pt-muted">
         Compre com um e-mail que você acesse: o acesso e o link de senha vão para ele.
       </p>

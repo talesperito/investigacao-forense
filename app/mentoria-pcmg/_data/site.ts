@@ -30,6 +30,14 @@ export const site = {
   // URL de embed (YouTube/Vimeo). Vazio = espaço reservado "em breve".
   videoApresentacao: 'https://www.youtube.com/embed/Xj0_-isKXa8',
 
+  // Medição da LP. Só carrega depois que o visitante aceita o aviso de cookies (ver _components/Rastreamento.tsx).
+  rastreamento: {
+    // Meta Pixel (conjunto de dados "Plano Tático", portfólio "Plano Tático | Concursos Policiais"), criado em 20/12/2026.
+    metaPixelId: '2398735794221997',
+    // Mesmo contêiner do site principal (variável NEXT_PUBLIC_GTM_ID). Vazio = sem Google.
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID || '',
+  },
+
   links: {
     instagram: 'https://www.instagram.com/plano.tatico/',
     youtube: '', // TODO: canal do YouTube

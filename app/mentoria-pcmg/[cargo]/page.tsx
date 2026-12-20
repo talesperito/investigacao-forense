@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cargos, type CargoSlug } from '../_data/cargos';
 import { Cronograma } from '../_components/cronograma';
+import EventoPagina from '../_components/EventoPagina';
 import { site } from '../_data/site';
 import { RodapeMarca, WhatsAppFlutuante } from '../_components/ui';
 import {
@@ -56,6 +57,15 @@ export default async function PaginaCargo({ params }: { params: Promise<{ cargo:
 
   return (
     <>
+      <EventoPagina
+        nome="ViewContent"
+        params={{
+          content_name: `Mentoria ${cargo.nome} PCMG`,
+          content_category: 'mentoria-pcmg',
+          content_ids: [cargo.slug],
+          content_type: 'product',
+        }}
+      />
       <MenuTopo cargo={cargo} />
       <ArquivosGratuitos cargo={cargo} />
       <main>

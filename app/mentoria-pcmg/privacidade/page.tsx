@@ -77,6 +77,12 @@ const dados = [
     tempo: 'Enquanto a conta existir; depois, só pelo tempo exigido por lei (art. 16, I, da LGPD)',
   },
   {
+    dado: 'Dados de navegação nas páginas de apresentação, só se você aceitar os cookies: páginas visitadas, cliques nos botões de compra, endereço IP, identificadores de cookie, navegador e dispositivo',
+    para: 'Entender o uso das páginas, medir os nossos anúncios e mostrar anúncios da mentoria a quem visitou a página',
+    base: 'Consentimento',
+    tempo: 'Os cookies duram em geral até 90 dias (Meta) e até 2 anos (Google Analytics). Você pode recusar ou desfazer a escolha quando quiser',
+  },
+  {
     dado: 'Nome de exibição dos professores das aulas',
     para: 'Mostrar quem dá cada aula, com a autorização do professor',
     base: 'Execução de contrato',
@@ -106,7 +112,8 @@ export default function Privacidade() {
       <h2>Quais dados usamos, para quê e por quanto tempo</h2>
       <p>
         A base legal indicada é a do <LinkLei href={LGPD}>art. 7º da LGPD</LinkLei>: <strong>execução de contrato</strong> (o
-        curso que você comprou), <strong>obrigação legal</strong> ou <strong>legítimo interesse</strong>.
+        curso que você comprou), <strong>obrigação legal</strong>, <strong>legítimo interesse</strong> ou{' '}
+        <strong>consentimento</strong> (só para os cookies de medição e de anúncios, que você aceita ou recusa).
       </p>
       <div className="mt-6 space-y-3">
         {dados.map((d) => (
@@ -160,7 +167,25 @@ export default function Privacidade() {
           para propaganda.
         </li>
         <li>A preferência de tema (claro ou escuro) fica guardada só no seu navegador.</li>
+        <li>
+          Nas <strong>páginas de apresentação</strong>, mostramos um aviso de cookies na sua primeira visita. Só se você clicar
+          em <strong>Aceitar</strong> carregamos as ferramentas de medição e de anúncios do <strong>Google</strong> (Tag Manager
+          e Analytics) e da <strong>Meta</strong> (Pixel, do Facebook e do Instagram). Se você clicar em{' '}
+          <strong>Recusar</strong>, elas não são carregadas, e a página funciona do mesmo jeito.
+        </li>
+        <li>
+          A sua escolha fica guardada no seu navegador. Para mudá-la, clique em <strong>Preferências de cookies</strong> no
+          rodapé da página: apagamos a escolha e os cookies de medição, e o aviso volta a aparecer.
+        </li>
+        <li>A área do aluno não usa essas ferramentas de medição nem de anúncios.</li>
       </ul>
+      <p>
+        Com a sua autorização, o Google e a Meta recebem dados da sua navegação (veja a tabela acima) e podem usá-los
+        conforme as políticas deles:{' '}
+        <LinkLei href="https://policies.google.com/privacy">Google</LinkLei> e{' '}
+        <LinkLei href="https://www.facebook.com/privacy/policy/">Meta</LinkLei>. A compra é feita na Hotmart, que pode ter as
+        próprias ferramentas de medição, com as regras dela.
+      </p>
 
       <h2>Quem mais trata os seus dados</h2>
       <p>Usamos alguns serviços para a mentoria funcionar. Cada um recebe só o necessário:</p>
@@ -186,6 +211,13 @@ export default function Privacidade() {
           <strong>YouTube (Google):</strong> vídeo de apresentação incorporado nas páginas da mentoria.
         </li>
         <li>
+          <strong>Google (Tag Manager e Analytics):</strong> medição das visitas nas páginas de apresentação, só se você
+          aceitar os cookies.
+        </li>
+        <li>
+          <strong>Meta (Pixel):</strong> medição dos anúncios e criação de públicos, só se você aceitar os cookies.
+        </li>
+        <li>
           <strong>Google (Gmail):</strong> recebe os e-mails que você enviar para o contato.
         </li>
         <li>
@@ -194,7 +226,8 @@ export default function Privacidade() {
       </ul>
       <p>
         Alguns desses serviços podem guardar dados em servidores fora do Brasil, conforme as políticas de privacidade deles.
-        Não vendemos nem compartilhamos os seus dados para propaganda.
+        Não vendemos os seus dados. Os dados de navegação das páginas de apresentação só vão para o Google e para a Meta se
+        você aceitar os cookies de medição e de anúncios.
       </p>
 
       <h2>Registros técnicos do servidor</h2>

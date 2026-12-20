@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from 'next';
 import { Bebas_Neue, Montserrat } from 'next/font/google';
 import './planotatico.css';
 import { site } from './_data/site';
+import Rastreamento from './_components/Rastreamento';
 
 // Layout raiz próprio do Plano Tático: nada do site Investigação Forense
-// (menu, rodapé, cookies, pixel) é carregado aqui.
+// (menu, rodapé, cookies, pixel) é carregado aqui. O aviso de cookies e o rastreamento da LP
+// são os de _components/Rastreamento.tsx (só carregam depois do aceite).
 
 // A pré-venda muda preços e textos por data: as páginas são refeitas de hora em hora.
 export const revalidate = 3600;
@@ -46,7 +48,10 @@ export const viewport: Viewport = {
 export default function PlanoTaticoLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${bebas.variable} ${montserrat.variable}`}>
-      <body className="min-h-screen bg-pt-base font-sans text-white antialiased">{children}</body>
+      <body className="min-h-screen bg-pt-base font-sans text-white antialiased">
+        {children}
+        <Rastreamento />
+      </body>
     </html>
   );
 }

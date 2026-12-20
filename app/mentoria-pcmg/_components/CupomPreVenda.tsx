@@ -6,7 +6,7 @@ import { explicacaoPreVenda, instrucaoCupom, preVenda } from '../_data/preVenda'
 
 // Cupom da pré-venda: o comprador DIGITA o código no checkout da Hotmart (o link não o aplica).
 // O botão copia o código para colar lá. Texto, código e validade vêm de _data/preVenda.ts.
-// Sem Pixel/Analytics na LP: o botão não dispara evento nenhum.
+// O botão de copiar não dispara evento de medição (só o clique de compra e a visualização da página disparam).
 
 async function copiarTexto(texto: string): Promise<boolean> {
   try {

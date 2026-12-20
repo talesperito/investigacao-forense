@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { MessageCircle } from 'lucide-react';
 import { site, whatsappUrl } from '../_data/site';
+import PreferenciasCookies from './PreferenciasCookies';
 
 export function Brasao({ size = 160, priority = false }: { size?: number; priority?: boolean }) {
   // brasao.png: 566 × 640
@@ -84,6 +85,7 @@ export function RodapeMarca({ frase }: { frase: string }) {
           <a href={site.links.privacidade} className="pt-focus rounded text-pt-silver underline-offset-4 hover:text-white hover:underline">
             Política de privacidade
           </a>
+          <PreferenciasCookies />
         </p>
         <p className="mt-4 text-sm text-pt-muted/70">
           © {new Date().getFullYear()} {site.marca} · {site.dominio}
