@@ -3,7 +3,7 @@
 //   - desconto  → percentual mostrado na página e usado para calcular os valores aproximados
 //   - cupom     → código que o comprador digita no checkout da Hotmart
 //   - abre/fecha→ janela de validade; `fecha` é o primeiro instante FORA da pré-venda
-// Os textos de data da página (17/12, 31/01, 31/01/2027, 01/02) são derivados de `abre` e `fecha`.
+// Os textos de data da página (21/12, 31/01, 31/01/2027, 01/02) são derivados de `abre` e `fecha`.
 //
 // A página muda sozinha conforme a data (o layout revalida de hora em hora, então a troca pode
 // atrasar até 1 hora):
@@ -20,7 +20,7 @@
 const config = {
   desconto: 20,
   cupom: 'PREVENDA',
-  abre: '2026-12-17T00:00:00-03:00',
+  abre: '2026-12-21T00:00:00-03:00',
   fecha: '2027-02-01T00:00:00-03:00', // o cupom vale até 31/01/2027, 23:59 (Brasília)
   acessoAte: { '3m': '01/05/2027', '6m': '01/08/2027' }, // fim do acesso de quem compra na pré-venda
 } as const;
@@ -33,11 +33,15 @@ const ultimoInstante = new Date(Date.parse(config.fecha) - 60_000);
 
 export const preVenda = {
   ...config,
-  abreExibicao: diaMes.format(new Date(config.abre)), // 17/12
+  abreExibicao: diaMes.format(new Date(config.abre)), // 21/12
+  abreCompleto: diaMesAno.format(new Date(config.abre)), // 21/12/2026
   ultimoDiaExibicao: diaMes.format(ultimoInstante), // 31/01
   ultimoDiaCompleto: diaMesAno.format(ultimoInstante), // 31/01/2027
   inicioCompleto: diaMes.format(new Date(config.fecha)), // 01/02
 } as const;
+
+/** Por que a pré-venda tem desconto. Repetida nos preços, nas caixas do cupom e no FAQ. */
+export const explicacaoPreVenda = `A pré-venda é para quem entra cedo, com a plataforma ainda em construção e melhorias. Em ${preVenda.inicioCompleto} a plataforma fica completa. É por isso que o preço é menor.`;
 
 /** Frase de instrução do cupom, repetida perto dos botões, no FAQ e na seção de preços. */
 export const instrucaoCupom = `Digite o cupom ${preVenda.cupom} no campo “Cupom de desconto” na hora do pagamento.`;

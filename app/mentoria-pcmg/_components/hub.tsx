@@ -3,7 +3,7 @@ import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { beneficios, cargos, formatarNumero, ordemHub, type Cargo } from '../_data/cargos';
 import { pilares } from '../_data/conteudo';
 import { formatarBRL, planosVigentes } from '../_data/pricing';
-import { faseDaPreVenda, preVenda } from '../_data/preVenda';
+import { explicacaoPreVenda, faseDaPreVenda, preVenda } from '../_data/preVenda';
 import { PrecoNormalRiscado, SeloPreVenda } from './cronograma';
 import { site, whatsappUrl } from '../_data/site';
 import DiasAteEdital from './DiasAteEdital';
@@ -63,7 +63,7 @@ export function HeroHub() {
 
         <Lead className="mt-7">
           Mentoria para Investigador, Perito Criminal e Médico-Legista da Polícia Civil de Minas Gerais: questões inéditas
-          comentadas alternativa por alternativa, o seu desempenho medido por disciplina e o mentor no seu WhatsApp.
+          comentadas alternativa por alternativa, simulados que mostram onde você erra, o seu desempenho medido por disciplina e o mentor no seu WhatsApp.
         </Lead>
         <SeloPreVenda className="mt-7" />
 
@@ -152,8 +152,8 @@ export function ApresentacaoHub() {
       <p className="text-center text-sm font-bold text-pt-gold-light">Antes de escolher</p>
       <Titulo branco="Veja como a mentoria" dourado="funciona por dentro" className="mt-3 text-6xl sm:text-7xl" />
       <Lead>
-        Uma apresentação curta da didática: como as questões são comentadas, o que o painel de desempenho mostra e como o
-        mentor acompanha você. Vale para as três carreiras.
+        Uma apresentação curta da didática: como as questões são comentadas, como funcionam os simulados, o que o painel de
+        desempenho mostra e como o mentor acompanha você. Vale para as três carreiras.
       </Lead>
 
       <MolduraVideo url={site.videoApresentacao} className="mt-10" />
@@ -278,7 +278,7 @@ export function CarreirasLadoALado() {
 
       <p className="mx-auto mt-5 max-w-3xl text-center text-sm text-pt-muted">
         {faseDaPreVenda() !== 'encerrada'
-          ? `Pré-venda até ${preVenda.ultimoDiaCompleto}: ${preVenda.desconto}% de desconto digitando o cupom ${preVenda.cupom} no campo “Cupom de desconto”, na página de pagamento (o botão de compra não aplica o cupom sozinho). Valores com o cupom são aproximados; a Hotmart calcula o total no pagamento. Depois da pré-venda vale o preço cheio, riscado acima. `
+          ? `Pré-venda até ${preVenda.ultimoDiaCompleto}: ${preVenda.desconto}% de desconto digitando o cupom ${preVenda.cupom} no campo “Cupom de desconto”, na página de pagamento (o botão de compra não aplica o cupom sozinho). Valores com o cupom são aproximados; a Hotmart calcula o total no pagamento. Depois da pré-venda vale o preço cheio, riscado acima. ${explicacaoPreVenda} `
           : ''}
         Remuneração e benefícios são referências públicas da carreira e podem mudar com o novo edital.
       </p>

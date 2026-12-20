@@ -5,7 +5,7 @@
 // em `emBreve`, separado e sem data (CDC, art. 30: a oferta obriga quem vende).
 // Situação conferida com o projeto da plataforma em 04/12/2026.
 
-import { instrucaoCupom, preVenda, type Fase } from './preVenda';
+import { explicacaoPreVenda, instrucaoCupom, preVenda, type Fase } from './preVenda';
 
 export const pilares = [
   {
@@ -14,19 +14,23 @@ export const pilares = [
     ancora: '#simulado',
   },
   {
-    titulo: 'Desempenho medido',
-    texto: 'Acertos por disciplina e ritmo de estudo em números reais, para você saber onde investir o tempo.',
+    titulo: 'Simulados com correção dos erros',
+    texto: 'Simulados que mostram o que faltou em cada erro e onde focar, com o desempenho medido por disciplina.',
     ancora: '#plataforma',
   },
   {
-    titulo: 'Mentor no seu WhatsApp',
-    texto: 'Ajuste de rota na hora, com quem conhece a banca e a carreira.',
+    titulo: 'Mentor e tutor IA',
+    texto: 'Mentor no seu WhatsApp para ajustar a rota e tutor IA para tirar dúvidas a qualquer hora.',
     ancora: '#mentor',
   },
 ];
 
+// Aviso curto sobre videoaulas: nem todo tópico tem aula, e o método é outro (decisão do Tales, 20/12/2026).
+export const avisoVideoaulas =
+  'Nem todos os tópicos têm videoaula. No Plano Tático o foco é treinar com questões comentadas e simulados que mostram onde você erra.';
+
 export const heroSub = (cargo: string) =>
-  `Mentoria para ${cargo} da PCMG com questões inéditas comentadas alternativa por alternativa, organizadas pelo edital, acompanhamento do seu desempenho e o mentor ao seu lado até a prova.`;
+  `Mentoria para ${cargo} da PCMG com questões inéditas comentadas alternativa por alternativa, simulados que mostram onde você erra, acompanhamento do seu desempenho e o mentor ao seu lado até a prova.`;
 
 export const raioXIntro = (cargo: string, vagas: string) =>
   `Estabilidade, porte de arma, carreira com progressão e uma remuneração que muda o patamar da sua família. É isso que está em jogo nas ${vagas} vagas de ${cargo}. Veja a conta completa:`;
@@ -62,15 +66,16 @@ export const diferenciais = [
       'Acertos por disciplina, questões por dia, sequência de dias estudando e recorde pessoal. Os números mostram onde a sua nota está escapando.',
   },
   {
-    icone: 'play',
-    titulo: 'Videoaulas por tópico',
-    texto: 'Aulas ligadas aos tópicos do edital, para você ver a teoria exatamente no ponto em que precisa.',
+    icone: 'sparkles',
+    titulo: 'Simulados com correção dos erros',
+    texto:
+      'Simulados que mostram o que faltou em cada erro e onde focar. Nem todos os tópicos têm videoaula: aqui o foco é treinar e entender onde você erra.',
   },
   {
     icone: 'message',
-    titulo: 'Contato direto com o mentor',
+    titulo: 'Mentor e tutor IA',
     texto:
-      'Nada de fila de suporte. Você fala com o mentor pelo WhatsApp para ajustar a estratégia, o ritmo e as prioridades.',
+      'Nada de fila de suporte. Você fala com o mentor pelo WhatsApp para ajustar a estratégia, o ritmo e as prioridades, e tira dúvidas a qualquer hora com o tutor IA.',
   },
 ];
 
@@ -112,7 +117,7 @@ export const rotina = {
 };
 
 export const resumo = (cargo: string) =>
-  `Questões inéditas comentadas alternativa por alternativa, organizadas pelo edital, desempenho por disciplina, videoaulas por tópico e o mentor no seu WhatsApp. Tudo trabalhando para a sua vaga de ${cargo} na PCMG.`;
+  `Questões inéditas comentadas alternativa por alternativa, organizadas pelo edital, simulados com correção dos seus erros, desempenho por disciplina e o mentor no seu WhatsApp. Tudo trabalhando para a sua vaga de ${cargo} na PCMG.`;
 
 export const manifesto = {
   titulo: 'Esforço sem dado',
@@ -123,12 +128,12 @@ export const manifesto = {
 
 export const metodo = [
   {
-    titulo: 'Teoria no ponto certo',
-    texto: 'Videoaulas ligadas aos tópicos do edital. Você vê a teoria exatamente do assunto que está treinando.',
-  },
-  {
     titulo: 'Questões comentadas',
     texto: 'Cada alternativa explicada. O erro vira entendimento, e não só um X vermelho no gabarito.',
+  },
+  {
+    titulo: 'Simulados com correção dos erros',
+    texto: 'Simulados que mostram o que faltou em cada erro e onde focar, em vez de depender só de videoaula.',
   },
   {
     titulo: 'Medição constante',
@@ -140,7 +145,10 @@ export const metodo = [
 export const formatosMaterial = [
   'Questões inéditas comentadas alternativa por alternativa',
   'Questões organizadas pelos tópicos do edital',
-  'Videoaulas ligadas aos tópicos do edital',
+  'Simulados completos e personalizados',
+  'Correção que explica o seu erro e mostra onde focar',
+  'Tutor IA para dúvidas a qualquer hora',
+  'Videoaulas em parte dos tópicos do edital',
   'Painel com desempenho por disciplina',
   'Questões por dia, sequência de dias e recorde pessoal',
   'Continuação automática de onde você parou',
@@ -152,8 +160,6 @@ export const emBreve = {
     'Estas funcionalidades estão em desenvolvimento, ainda sem data de lançamento, e não fazem parte do que é entregue na compra. Compre pelo que já existe hoje.',
   itens: [
     { titulo: 'Cronograma personalizado', texto: 'Plano de estudos calculado pela sua rotina e pela data da prova.' },
-    { titulo: 'Simulados com análise de IA', texto: 'Provas completas com explicação automática dos seus erros.' },
-    { titulo: 'Tutor IA', texto: 'Dúvidas respondidas a qualquer hora com base no material da mentoria.' },
     { titulo: 'Revisão programada', texto: 'O conteúdo volta no momento certo, antes de você esquecer.' },
     { titulo: 'Apostilas em PDF', texto: 'Material de leitura com bizus e lei seca comentada.' },
   ],
@@ -209,7 +215,7 @@ export const faqPreVenda = (fase: Fase) =>
     : [
         {
           pergunta: 'Como funciona a pré-venda?',
-          resposta: `Ela vai de ${preVenda.abreExibicao} a ${preVenda.ultimoDiaExibicao}, com ${preVenda.desconto}% de desconto para quem usa o cupom ${preVenda.cupom} (veja “Como uso o cupom?”). Você entra na plataforma assim que a compra é aprovada. Alguns materiais já estarão disponíveis e os demais são liberados aos poucos, até ficarem completos em ${preVenda.inicioCompleto}. A revisão é contínua, acompanhando as mudanças na legislação.`,
+          resposta: `Ela vai de ${preVenda.abreExibicao} a ${preVenda.ultimoDiaExibicao}, com ${preVenda.desconto}% de desconto para quem usa o cupom ${preVenda.cupom} (veja “Como uso o cupom?”). ${explicacaoPreVenda} Você entra na plataforma assim que a compra é aprovada.`,
         },
         {
           pergunta: 'Como uso o cupom?',
@@ -226,6 +232,11 @@ export const faqPreVenda = (fase: Fase) =>
         },
       ];
 
+export const faqVideoaulas = {
+  pergunta: 'Todos os tópicos têm videoaula?',
+  resposta: `${avisoVideoaulas} As videoaulas que existem ficam na Hotmart.`,
+};
+
 export const faq = (cargo: string, previsaoEdital: string) => [
   {
     pergunta: 'O edital da PCMG já saiu?',
@@ -234,8 +245,9 @@ export const faq = (cargo: string, previsaoEdital: string) => [
   {
     pergunta: 'O que está incluído na compra?',
     resposta:
-      'Questões inéditas comentadas alternativa por alternativa, organizadas pelos tópicos do edital, painel de desempenho por disciplina, videoaulas por tópico e contato com o mentor pelo WhatsApp, pelo período do plano escolhido.',
+      'Questões inéditas comentadas alternativa por alternativa, organizadas pelos tópicos do edital, simulados com correção que explica os seus erros e mostra onde focar, tutor IA, painel de desempenho por disciplina, videoaulas em parte dos tópicos e contato com o mentor pelo WhatsApp, pelo período do plano escolhido.',
   },
+  faqVideoaulas,
   {
     pergunta: 'Qual a diferença entre os planos?',
     resposta: 'Só o tempo de acesso: 3 ou 6 meses. O conteúdo e o contato com o mentor são os mesmos nos dois.',
@@ -253,7 +265,7 @@ export const faq = (cargo: string, previsaoEdital: string) => [
   {
     pergunta: 'As funcionalidades em desenvolvimento estão incluídas?',
     resposta:
-      'Não. Cronograma personalizado, simulados com IA, tutor IA, revisão programada e apostilas estão em desenvolvimento, sem data, e não fazem parte da oferta atual. A compra inclui o que está em "Nos dois planos você recebe".',
+      'Não. Cronograma personalizado, revisão programada e apostilas estão em desenvolvimento, sem data, e não fazem parte da oferta atual. A compra inclui o que está em "Nos dois planos você recebe".',
   },
   {
     pergunta: 'E se o conteúdo mudar quando o edital sair?',
@@ -298,8 +310,16 @@ export const comparativo = {
       valores: ['Planilha, quando dá', 'Relatório geral, igual para todos', 'Por disciplina, com sequência e recorde'],
     },
     {
+      criterio: 'Simulados e erros',
+      valores: [
+        'Você corrige sozinho, sem apoio para achar o padrão dos erros',
+        'Simulado com correção igual para todos',
+        'Simulados com correção que explica o erro e mostra onde focar',
+      ],
+    },
+    {
       criterio: 'Dúvidas',
-      valores: ['Grupos e fóruns', 'Fórum ou plantão marcado', 'Mentor no WhatsApp'],
+      valores: ['Grupos e fóruns', 'Fórum ou plantão marcado', 'Mentor no WhatsApp e tutor IA'],
     },
     {
       criterio: 'Foco',
@@ -329,6 +349,7 @@ export const telasPlataforma = [
 // Perguntas da página de entrada (/mentoria-pcmg). Escritas para quem ainda não escolheu a carreira;
 // redação diferente do FAQ das páginas de cargo, para as páginas não repetirem o mesmo texto.
 export const faqHub = (previsaoEdital: string) => [
+  faqVideoaulas,
   {
     pergunta: 'Qual carreira devo escolher?',
     resposta:

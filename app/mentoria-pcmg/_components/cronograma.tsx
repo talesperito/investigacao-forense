@@ -9,8 +9,8 @@ import { Secao, Titulo } from './ui';
 
 const marcos = [
   { data: preVenda.abreExibicao, titulo: 'Pré-venda abre', texto: `${preVenda.desconto}% de desconto com o cupom ${preVenda.cupom}.` },
-  { data: `até ${preVenda.ultimoDiaExibicao}`, titulo: 'Fase 1: Aquecimento', texto: 'Ritmo mais leve, com o material já publicado.' },
-  { data: preVenda.inicioCompleto, titulo: 'Fase 2: Preparação completa', texto: 'Todo o material e ritmo firme.' },
+  { data: `até ${preVenda.ultimoDiaExibicao}`, titulo: 'Fase 1: Aquecimento', texto: 'Plataforma em construção e melhorias, com o que já está disponível.' },
+  { data: preVenda.inicioCompleto, titulo: 'Fase 2: Preparação completa', texto: 'Plataforma completa e ritmo firme.' },
   { data: '31/03', titulo: 'Edital previsto', texto: 'Cerca de 60 dias depois do início da Fase 2.' },
 ];
 
@@ -22,7 +22,8 @@ const fases = [
     itens: [
       'Acesso à plataforma assim que a compra é aprovada',
       'Questões inéditas comentadas já publicadas',
-      'Alguns materiais e videoaulas já disponíveis; os demais são liberados aos poucos',
+      'Simulados com correção que explica o seu erro e mostra onde focar',
+      'Materiais e videoaulas já disponíveis (nem todos os tópicos têm videoaula)',
       'Roteiro de estudos semana a semana para o seu cargo, com o que já está disponível',
       'Painel de desempenho e contato com o mentor pelo WhatsApp',
     ],
@@ -32,7 +33,7 @@ const fases = [
     quando: `A partir de ${preVenda.inicioCompleto}`,
     destaque: true,
     itens: [
-      'Videoaulas e materiais completos, organizados pelo edital',
+      'Plataforma completa, com os materiais organizados pelo edital',
       'Questões inéditas comentadas alternativa por alternativa',
       'Painel de desempenho e contato com o mentor pelo WhatsApp',
       'Atualização para o edital oficial quando ele sair',
@@ -78,8 +79,8 @@ export function Cronograma() {
       <p className="text-center text-sm font-bold text-pt-gold-light">Pré-venda · cronograma aberto</p>
       <Titulo branco="Comece leve agora," dourado="pegue firme em fevereiro" className="mt-3 text-6xl sm:text-7xl" />
       <p className="mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed text-pt-silver">
-        A matrícula abre antes de o material estar completo. Por isso a pré-venda tem desconto, e por isso você vê aqui,
-        sem letra miúda, o que chega em cada data.
+        A pré-venda é para quem entra cedo, com a plataforma ainda em construção e melhorias. Por isso ela tem desconto, e
+        por isso você vê aqui, sem letra miúda, o que muda em cada data.
       </p>
 
       <ol className="mx-auto mt-14 grid max-w-5xl gap-3 md:grid-cols-4">

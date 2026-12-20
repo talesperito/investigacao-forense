@@ -1,6 +1,6 @@
 // ÚNICO lugar onde ficam preços e links de checkout da mentoria.
 // Valor null = a página mostra "valor em breve". Parcelamento: sempre 12x sem juros.
-// checkoutUrl vazio = o botão leva para o WhatsApp com o plano escolhido na mensagem.
+// checkoutUrl vazio = o botão leva para o WhatsApp com o plano escolhido na mensagem (só se faltar o link).
 // Links de pagamento da Hotmart (pay.hotmart.com/...): 6 links, 3 cargos × 2 planos, preço cheio.
 // Use-os EXATAMENTE como estão, sem parâmetros: o link não aplica o cupom. Na pré-venda o comprador
 // digita o cupom no checkout (ver `preVenda` em preVenda.ts); não há ofertas separadas.
@@ -90,8 +90,8 @@ export function planosVigentes(slug: CargoSlug, fase: Fase): PlanoVigente[] {
     return {
       ...p,
       cupom: p.comCupom,
-      // Antes da abertura não há checkout: o botão leva ao WhatsApp. Depois, vai à Hotmart, sem parâmetros.
-      checkoutUrl: fase === 'aberta' ? p.checkoutUrl : '',
+      // O botão vai SEMPRE à Hotmart, sem parâmetros (a data da pré-venda só muda os textos, não o link).
+      checkoutUrl: p.checkoutUrl,
       acessoAte: preVenda.acessoAte[p.id],
     };
   });
@@ -101,7 +101,10 @@ export function planosVigentes(slug: CargoSlug, fase: Fase): PlanoVigente[] {
 export const inclusoEmTodos = [
   'Questões inéditas comentadas alternativa por alternativa',
   'Questões organizadas pelos tópicos do edital',
-  'Videoaulas ligadas aos tópicos do edital',
+  'Simulados completos e personalizados',
+  'Correção que explica o seu erro e mostra onde focar',
+  'Tutor IA para dúvidas a qualquer hora',
+  'Videoaulas em parte dos tópicos do edital',
   'Painel de desempenho por disciplina',
   'Contato direto com o mentor pelo WhatsApp',
   'Atualização para o edital oficial quando ele sair',

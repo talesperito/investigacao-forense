@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { instrucaoCupom, preVenda } from '../_data/preVenda';
+import { explicacaoPreVenda, instrucaoCupom, preVenda } from '../_data/preVenda';
 
 // Cupom da pré-venda: o comprador DIGITA o código no checkout da Hotmart (o link não o aplica).
 // O botão copia o código para colar lá. Texto, código e validade vêm de _data/preVenda.ts.
@@ -91,7 +91,9 @@ export default function CupomPreVenda({ variante = 'card' }: { variante?: 'card'
         </p>
       ) : null}
 
-      <p className={`mt-3 text-pt-muted ${grande ? 'text-sm' : 'text-xs'} leading-relaxed`}>
+      <p className={`mt-3 text-pt-silver ${grande ? 'text-sm' : 'text-xs'} leading-relaxed`}>{explicacaoPreVenda}</p>
+
+      <p className={`mt-2 text-pt-muted ${grande ? 'text-sm' : 'text-xs'} leading-relaxed`}>
         Válido até {preVenda.ultimoDiaCompleto}, em todos os planos. O botão de compra não aplica o cupom sozinho: é preciso digitá-lo na
         página de pagamento.
       </p>

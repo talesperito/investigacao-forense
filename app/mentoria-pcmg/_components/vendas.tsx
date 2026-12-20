@@ -12,6 +12,7 @@ import {
   PlayCircle,
   Plus,
   ShieldCheck,
+  Sparkles,
   Target,
   X,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ import {
   diferenciais,
   ePraVoce,
   faq,
+  avisoVideoaulas,
   faqPreVenda,
   formatosMaterial,
   heroSub,
@@ -37,7 +39,7 @@ import {
   rotina,
 } from '../_data/conteudo';
 import { formatarBRL, inclusoEmTodos, planosVigentes, type PlanoVigente } from '../_data/pricing';
-import { chamadaDaPreVenda, faseDaPreVenda, instrucaoCupom, preVenda, type Fase } from '../_data/preVenda';
+import { chamadaDaPreVenda, explicacaoPreVenda, faseDaPreVenda, preVenda } from '../_data/preVenda';
 import CupomPreVenda from './CupomPreVenda';
 import VideoYouTube from './VideoYouTube';
 import { SeloPreVenda } from './cronograma';
@@ -165,8 +167,8 @@ function FaixaRemuneracao({ cargo }: { cargo: Cargo }) {
         <p className="mt-1 text-xs text-pt-muted">por mês, somados</p>
       </div>
       <div className="p-5 sm:p-6">
-        <p className="text-sm font-semibold text-pt-muted">Projeção mensal</p>
-        <p className="mt-1 font-display text-4xl leading-none text-white sm:text-5xl">até {formatarBRL(total)}</p>
+        <p className="text-sm font-semibold text-pt-muted">Projeção mensal, até</p>
+        <p className="mt-1 whitespace-nowrap font-display text-4xl leading-none text-white sm:text-5xl">{formatarBRL(total)}</p>
       </div>
     </div>
   );
@@ -268,7 +270,7 @@ export function Apresentacao({ cargo }: { cargo: Cargo }) {
       <Titulo branco="A mentoria inteira" dourado="em poucos minutos" className="mt-3 text-6xl sm:text-7xl" />
       <Lead>
         Assista antes de escolher o seu plano. Em poucos minutos você conhece a didática, vê como as
-        questões são comentadas e como funciona o acompanhamento.
+        questões são comentadas, como funcionam os simulados e como é o acompanhamento.
       </Lead>
 
       <MolduraVideo url={cargo.videoUrl} className="mt-10" />
@@ -299,15 +301,10 @@ export function MolduraVideo({ url, className = '' }: { url: string; className?:
 
 /* ---------- Planos ---------- */
 
-function CardPlano({ plano, cargo, destaque, fase }: { plano: PlanoVigente; cargo: Cargo; destaque: boolean; fase: Fase }) {
-  const aviso = fase === 'antes';
+function CardPlano({ plano, cargo, destaque }: { plano: PlanoVigente; cargo: Cargo; destaque: boolean }) {
+  // O link da Hotmart sempre existe; o WhatsApp é só reserva, se algum link faltar.
   const href =
-    plano.checkoutUrl ||
-    whatsappUrl(
-      aviso
-        ? `Olá! Quero ser avisado da abertura da pré-venda de ${cargo.nome} PCMG (${plano.nome}).`
-        : `Olá! Quero o plano de ${plano.nome} da mentoria para ${cargo.nome} PCMG.`,
-    );
+    plano.checkoutUrl || whatsappUrl(`Olá! Quero o plano de ${plano.nome} da mentoria para ${cargo.nome} PCMG.`);
 
   return (
     <div
@@ -362,20 +359,21 @@ function CardPlano({ plano, cargo, destaque, fase }: { plano: PlanoVigente; carg
         </p>
       ) : null}
 
-      {plano.cupom && !aviso ? (
+      {plano.cupom ? (
         <div className="mb-5">
           <CupomPreVenda />
         </div>
       ) : null}
 
       <a href={href} target="_blank" rel="noopener noreferrer" className={`${destaque ? 'pt-btn' : 'pt-btn-ghost'} mt-auto w-full text-lg`}>
-        {aviso ? `Avise-me em ${preVenda.abreExibicao}` : `Garantir ${plano.meses} meses`} <ArrowUpRight className="h-5 w-5" aria-hidden />
+        <span className="whitespace-nowrap">
+          Quero minha vaga<span className="sr-only"> ({plano.meses} meses)</span>
+        </span>{' '}
+        <ArrowUpRight className="h-5 w-5" aria-hidden />
       </a>
-      {!aviso ? (
-        <p className="mt-3 text-center text-sm leading-relaxed text-pt-muted">
-          Compre com um e-mail que você acesse: o acesso e o link de senha vão para ele.
-        </p>
-      ) : null}
+      <p className="mt-3 text-center text-sm leading-relaxed text-pt-muted">
+        Compre com um e-mail que você acesse: o acesso e o link de senha vão para ele.
+      </p>
     </div>
   );
 }
@@ -393,16 +391,18 @@ export function Planos({ cargo }: { cargo: Cargo }) {
           <>
             <p className="mt-5 text-center text-base font-bold text-pt-gold-light">{chamadaDaPreVenda(fase)}</p>
             <p className="mx-auto mt-2 max-w-2xl text-center text-base leading-relaxed text-white">
-              Desconto de {preVenda.desconto}% na pré-venda: {instrucaoCupom.charAt(0).toLowerCase()}
-              {instrucaoCupom.slice(1)} Válido até {preVenda.ultimoDiaCompleto}.
+              Desconto de {preVenda.desconto}% na pré-venda: digite o cupom{' '}
+              <strong className="text-pt-gold-light">{preVenda.cupom}</strong> no campo “Cupom de desconto” na hora do
+              pagamento. Válido até {preVenda.ultimoDiaCompleto}.
             </p>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-pt-silver">{explicacaoPreVenda}</p>
           </>
         ) : null}
       </div>
 
       <div className="mx-auto mt-16 grid max-w-4xl gap-6 md:grid-cols-2">
         {planos.map((p) => (
-          <CardPlano key={p.id} plano={p} cargo={cargo} destaque={!!p.selo} fase={fase} />
+          <CardPlano key={p.id} plano={p} cargo={cargo} destaque={!!p.selo} />
         ))}
       </div>
 
@@ -420,9 +420,10 @@ export function Planos({ cargo }: { cargo: Cargo }) {
             </li>
           ))}
         </ul>
+        <p className="mt-5 border-t border-white/[0.07] pt-4 text-base text-pt-silver">{avisoVideoaulas}</p>
         {fase !== 'encerrada' ? (
-          <p className="mt-5 border-t border-white/[0.07] pt-4 text-base text-pt-silver">
-            Na pré-venda, videoaulas e materiais entram aos poucos e ficam completos em {preVenda.inicioCompleto}.{' '}
+          <p className="mt-3 text-base text-pt-silver">
+            Na pré-venda a plataforma está em construção e melhorias e fica completa em {preVenda.inicioCompleto}.{' '}
             <a href="#cronograma" className="text-pt-gold-light underline underline-offset-4">
               Ver o cronograma
             </a>
@@ -488,10 +489,19 @@ export function RaioX({ cargo }: { cargo: Cargo }) {
           <p className="mt-4 text-sm leading-relaxed text-pt-muted">{c.vencimentoNota}. O fardamento cai em {b.fardamentoParcelas} depósitos por ano; aqui ele aparece dividido por 12 para dar para comparar com o salário.</p>
         </div>
 
-        <div className="pt-card relative flex flex-col justify-center overflow-hidden rounded-2xl p-8 text-center">
+        {/* O valor se ajusta à largura do cartão (container query): R$ 19.438,25 não cabia em 96px na coluna estreita. */}
+        <div
+          className="pt-card relative flex flex-col justify-center overflow-hidden rounded-2xl p-8 text-center"
+          style={{ containerType: 'inline-size' }}
+        >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(139,30,15,0.45),transparent_70%)]" aria-hidden />
           <p className="relative text-base font-semibold text-pt-silver">Pode chegar a</p>
-          <p className="pt-gold relative mt-2 font-display text-7xl leading-none sm:text-8xl">{formatarBRL(total)}</p>
+          <p
+            className="pt-gold relative mt-2 whitespace-nowrap font-display text-6xl leading-none sm:text-7xl"
+            style={{ fontSize: 'min(6rem, 19cqw)' }}
+          >
+            {formatarBRL(total)}
+          </p>
           <p className="relative mt-2 text-base text-white">por mês</p>
           <p className="relative mt-5 text-sm text-pt-muted">+ 13º salário · aposentadoria diferenciada</p>
         </div>
@@ -553,6 +563,7 @@ const icones = {
   calendar: CalendarClock,
   book: BookOpen,
   play: PlayCircle,
+  sparkles: Sparkles,
   target: Target,
   chart: BarChart3,
   list: ListChecks,
@@ -730,7 +741,7 @@ export function Material({ cargo }: { cargo: Cargo }) {
       <Lead>Tudo o que você precisa para a prova de {cargo.nome}, organizado por disciplina e pelos tópicos do edital.</Lead>
       {faseDaPreVenda() !== 'encerrada' ? (
         <p className="mt-4 text-center text-base font-semibold text-pt-gold-light">
-          Os materiais são liberados aos poucos e ficam completos em {preVenda.inicioCompleto}, com revisão contínua conforme a legislação.
+          Na pré-venda a plataforma está em construção e melhorias e fica completa em {preVenda.inicioCompleto}, com revisão contínua conforme a legislação.
         </p>
       ) : null}
 
