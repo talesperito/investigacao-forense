@@ -17,6 +17,12 @@ const dados = [
     tempo: 'Enquanto a conta existir',
   },
   {
+    dado: 'Seu nome, se você preencher na tela “Conta”',
+    para: 'Mostrar o seu nome na plataforma',
+    base: 'Execução de contrato',
+    tempo: 'Enquanto a conta existir',
+  },
+  {
     dado: 'Sua senha',
     para: 'Entrar na conta. Guardamos só uma versão cifrada (hash), nunca a senha',
     base: 'Execução de contrato',
@@ -41,10 +47,28 @@ const dados = [
     tempo: '30 dias',
   },
   {
-    dado: 'Suas respostas às questões, o tempo de cada resposta, a área escolhida, as aulas que você marcou como assistidas e o seu desempenho',
-    para: 'Oferecer o estudo e mostrar o seu progresso',
+    dado: 'Suas respostas às questões (também as dos exercícios de fixação), o tempo de cada resposta, a área escolhida, as aulas que você marcou como assistidas, os vídeos do YouTube que você marcou como vistos, as seções da apostila que você marcou como lidas e o seu desempenho',
+    para: 'Oferecer o estudo, mostrar o seu progresso e permitir que o mentor acompanhe o seu desempenho para orientar você',
     base: 'Execução de contrato',
     tempo: 'Enquanto a conta existir, mesmo depois de um reembolso',
+  },
+  {
+    dado: 'Suas respostas aos flashcards (“sabia” ou “não sabia”), a data de cada resposta e a data da próxima revisão de cada carta',
+    para: 'Montar a revisão do dia',
+    base: 'Execução de contrato',
+    tempo: 'Enquanto a conta existir',
+  },
+  {
+    dado: 'Mensagens do mentor e a data em que você as leu',
+    para: 'Avisar sobre datas e materiais e orientar o seu estudo',
+    base: 'Execução de contrato',
+    tempo: 'Enquanto a conta existir',
+  },
+  {
+    dado: 'As horas de estudo que você informar (também os ajustes de um dia ou de uma semana), a meta que você escolher e o seu cronograma, com o que você marcou como feito ou parcial',
+    para: 'Montar e mostrar o seu plano de estudos',
+    base: 'Execução de contrato',
+    tempo: 'Enquanto a conta existir',
   },
   {
     dado: 'Dados da compra enviados pela Hotmart: código da compra, produto, e-mail, situação da compra e datas',
@@ -115,6 +139,20 @@ export default function Privacidade() {
         compra, para liberarmos o acesso. As videoaulas também ficam na Hotmart, que tem conta e senha próprias.
       </p>
 
+      <h2>Vídeos do YouTube</h2>
+      <p>
+        As páginas de apresentação da mentoria trazem o <strong>vídeo de apresentação incorporado do YouTube</strong>. Ao
+        carregar a página, o YouTube (Google) pode receber o seu endereço IP e gravar cookies no seu navegador, conforme a{' '}
+        <LinkLei href="https://policies.google.com/privacy">política de privacidade do Google</LinkLei>. Nós não recebemos
+        esses dados.
+      </p>
+      <p>
+        Na área do aluno, alguns capítulos trazem links para vídeos gratuitos do YouTube, feitos por outras pessoas. Esses
+        vídeos <strong>abrem no site do YouTube, em outra aba</strong>: a área do aluno não carrega nada do YouTube dentro
+        das suas páginas e não envia ao YouTube nenhum dado seu. Guardamos só a sua marcação de “visto” em cada vídeo, para
+        mostrar o seu progresso no capítulo.
+      </p>
+
       <h2>Cookies e dados no navegador</h2>
       <ul>
         <li>
@@ -122,7 +160,6 @@ export default function Privacidade() {
           para propaganda.
         </li>
         <li>A preferência de tema (claro ou escuro) fica guardada só no seu navegador.</li>
-        <li>As páginas de apresentação da mentoria não usam cookies nem ferramentas de rastreamento ou de propaganda.</li>
       </ul>
 
       <h2>Quem mais trata os seus dados</h2>
@@ -144,6 +181,9 @@ export default function Privacidade() {
         </li>
         <li>
           <strong>Cloudflare:</strong> endereços do site.
+        </li>
+        <li>
+          <strong>YouTube (Google):</strong> vídeo de apresentação incorporado nas páginas da mentoria.
         </li>
         <li>
           <strong>Google (Gmail):</strong> recebe os e-mails que você enviar para o contato.
@@ -186,9 +226,11 @@ export default function Privacidade() {
         dizendo o que você quer. Respondemos em até 15 dias.
       </p>
       <p>
-        Se você pedir a exclusão da conta, apagamos o seu e-mail, a senha, as sessões, as suas respostas e as aulas marcadas como
-        assistidas. Os dados da compra
-        ficam guardados só pelo tempo exigido por lei, como explicado acima.
+        Se você pedir a exclusão da conta, apagamos o seu e-mail, o seu nome, a senha, as sessões, as suas respostas (também as
+        dos flashcards, com as datas de revisão), as aulas marcadas como assistidas, os vídeos marcados como vistos, as seções
+        da apostila marcadas como lidas, as mensagens enviadas só para você e as datas de leitura, e o seu cronograma (as
+        horas de estudo informadas, a meta e as marcações). Os dados da compra ficam guardados só pelo tempo exigido por lei,
+        como explicado acima.
       </p>
 
       <h2>Segurança</h2>
