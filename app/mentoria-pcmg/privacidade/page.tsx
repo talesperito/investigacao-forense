@@ -59,6 +59,18 @@ const dados = [
     tempo: 'Enquanto a conta existir',
   },
   {
+    dado: 'Simulados feitos e a análise escrita por inteligência artificial',
+    para: 'Mostrar o seu resultado e uma análise dele',
+    base: 'Execução de contrato',
+    tempo: 'Enquanto a conta existir, mesmo depois de um reembolso',
+  },
+  {
+    dado: 'Suas perguntas ao Tutor IA e as respostas',
+    para: 'Responder às suas dúvidas, controlar o limite de uso e melhorar as respostas',
+    base: 'Execução de contrato',
+    tempo: '90 dias',
+  },
+  {
     dado: 'Mensagens do mentor e a data em que você as leu',
     para: 'Avisar sobre datas e materiais e orientar o seu estudo',
     base: 'Execução de contrato',
@@ -198,6 +210,14 @@ export default function Privacidade() {
           mensagem.
         </li>
         <li>
+          <strong>OpenAI:</strong> escreve a análise do simulado. Recebe só um resumo do resultado (disciplinas, acertos,
+          tipos de erro e o texto das questões erradas com os comentários), sem o seu nome, e-mail ou outro dado que
+          identifique você. Pela política da OpenAI para a API, esses dados não são usados para treinar modelos e ficam
+          guardados por até 30 dias para monitorar abuso. Também responde às perguntas feitas ao Tutor IA. Para isso, recebe
+          a sua pergunta, as últimas mensagens da conversa, trechos do material e um resumo do seu andamento (cronograma,
+          acertos e erros por assunto), sem o seu nome ou e-mail. Não escreva dados pessoais nas perguntas.
+        </li>
+        <li>
           <strong>Hospedagem da área do aluno:</strong> <Campo valor={hospedagemPlataforma} rotulo="empresa de hospedagem e país do servidor" />.
           Guarda o banco de dados.
         </li>
@@ -261,9 +281,10 @@ export default function Privacidade() {
       <p>
         Se você pedir a exclusão da conta, apagamos o seu e-mail, o seu nome, a senha, as sessões, as suas respostas (também as
         dos flashcards, com as datas de revisão), as aulas marcadas como assistidas, os vídeos marcados como vistos, as seções
-        da apostila marcadas como lidas, as mensagens enviadas só para você e as datas de leitura, e o seu cronograma (as
-        horas de estudo informadas, a meta e as marcações). Os dados da compra ficam guardados só pelo tempo exigido por lei,
-        como explicado acima.
+        da apostila marcadas como lidas, as mensagens enviadas só para você e as datas de leitura, os simulados e as análises
+        escritas pela inteligência artificial, as perguntas ao Tutor IA e as respostas, e o seu cronograma (as horas de
+        estudo informadas, a meta e as marcações). Os dados da compra ficam guardados só pelo tempo exigido por lei, como
+        explicado acima.
       </p>
 
       <h2>Segurança</h2>
