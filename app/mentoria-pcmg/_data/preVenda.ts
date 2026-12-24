@@ -40,6 +40,22 @@ export const preVenda = {
   inicioCompleto: diaMes.format(new Date(config.fecha)), // 01/02
 } as const;
 
+// Cortesia de lançamento: SOMENTE o plano de 6 meses, para compras aprovadas antes de `fim`.
+// Tem data própria: mudar a pré-venda não estende a cortesia. Ela some sozinha da página
+// (ver _components/SoNaCortesia.tsx). Os termos de uso leem `acessoAte` e continuam mostrando depois de `fim`,
+// porque valem para quem já comprou: não reaproveite este objeto para outra oferta.
+const fimDaCortesia = '2027-02-01T00:00:00-03:00'; // vale até 31/01/2027, 23:59 (Brasília)
+
+export const cortesia = {
+  fim: fimDaCortesia,
+  compraAte: diaMesAno.format(new Date(Date.parse(fimDaCortesia) - 60_000)), // 31/01/2027
+  acessoAte: '31/12/2027',
+} as const;
+
+export function cortesiaAtiva(agora: Date = new Date()): boolean {
+  return agora.getTime() < Date.parse(cortesia.fim);
+}
+
 /** Por que a pré-venda tem desconto. Repetida nos preços, nas caixas do cupom e no FAQ. */
 export const explicacaoPreVenda = `A pré-venda é para quem entra cedo, com a plataforma ainda em construção e melhorias. Em ${preVenda.inicioCompleto} a plataforma fica completa. É por isso que o preço é menor.`;
 

@@ -8,6 +8,7 @@ import {
   Check,
   ListChecks,
   FileText,
+  Gift,
   MessageCircle,
   PlayCircle,
   Plus,
@@ -22,6 +23,8 @@ import {
   diferenciais,
   ePraVoce,
   faq,
+  faqCortesia,
+  type ItemFaq,
   avisoVideoaulas,
   faqPreVenda,
   formatosMaterial,
@@ -39,9 +42,10 @@ import {
   rotina,
 } from '../_data/conteudo';
 import { formatarBRL, inclusoEmTodos, planosVigentes, type PlanoVigente } from '../_data/pricing';
-import { chamadaDaPreVenda, explicacaoPreVenda, faseDaPreVenda, preVenda } from '../_data/preVenda';
+import { chamadaDaPreVenda, cortesia, explicacaoPreVenda, faseDaPreVenda, preVenda } from '../_data/preVenda';
 import CupomPreVenda from './CupomPreVenda';
 import LinkCompra from './LinkCompra';
+import SoNaCortesia from './SoNaCortesia';
 import VideoYouTube from './VideoYouTube';
 import { SeloPreVenda } from './cronograma';
 import { site, whatsappUrl } from '../_data/site';
@@ -307,6 +311,12 @@ function CardPlano({ plano, cargo, destaque }: { plano: PlanoVigente; cargo: Car
   const href =
     plano.checkoutUrl || whatsappUrl(`Olá! Quero o plano de ${plano.nome} da mentoria para ${cargo.nome} PCMG.`);
 
+  const prazoDoAcesso = plano.acessoAte ? (
+    <p className="mb-6 text-base text-white">
+      Acesso imediato, válido até <strong className="text-pt-gold-light">{plano.acessoAte}</strong>
+    </p>
+  ) : null;
+
   return (
     <div
       className={`relative flex h-full flex-col rounded-2xl p-7 sm:p-9 ${
@@ -354,11 +364,21 @@ function CardPlano({ plano, cargo, destaque }: { plano: PlanoVigente; cargo: Car
         )}
       </div>
 
-      {plano.acessoAte ? (
-        <p className="mb-6 text-base text-white">
-          Acesso imediato, válido até <strong className="text-pt-gold-light">{plano.acessoAte}</strong>
-        </p>
-      ) : null}
+      {plano.id === '6m' ? (
+        <SoNaCortesia depois={prazoDoAcesso}>
+          <div className="mb-6">
+            <p className="flex items-start gap-2.5 rounded-xl bg-pt-gold px-4 py-3 text-base font-extrabold leading-snug text-pt-base">
+              <Gift className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+              <span>Cortesia de lançamento: acesso até {cortesia.acessoAte}</span>
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-white">
+              Somente no plano de 6 meses, para compras aprovadas até {cortesia.compraAte}.
+            </p>
+          </div>
+        </SoNaCortesia>
+      ) : (
+        prazoDoAcesso
+      )}
 
       {plano.cupom ? (
         <div className="mb-5">
@@ -415,6 +435,18 @@ export function Planos({ cargo }: { cargo: Cargo }) {
           </>
         ) : null}
       </div>
+
+      <SoNaCortesia>
+        <div className="pt-card mx-auto mt-10 max-w-4xl rounded-2xl p-6 text-center sm:p-8">
+          <h3 className="font-display text-4xl uppercase leading-tight tracking-[0.02em] text-white sm:text-5xl">
+            Compre o plano de 6 meses e estude até {cortesia.acessoAte}
+          </h3>
+          <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-pt-silver">
+            Oferta exclusiva do plano de 6 meses, para compras aprovadas até {cortesia.compraAte}. São 5 meses de
+            cortesia, já incluídos, sem código e sem custo adicional. O acesso começa assim que a compra é aprovada.
+          </p>
+        </div>
+      </SoNaCortesia>
 
       <div className="mx-auto mt-16 grid max-w-4xl gap-6 md:grid-cols-2">
         {planos.map((p) => (
@@ -893,29 +925,48 @@ export function Qualificacao() {
 /* ---------- FAQ ---------- */
 
 export function Faq({ cargo }: { cargo: Cargo }) {
-  return <ListaFaq itens={[...faqPreVenda(faseDaPreVenda()), ...faq(cargo.nome, site.concurso.previsaoEditalExibicao)]} />;
+  return (
+    <ListaFaq
+      itens={[...faqPreVenda(faseDaPreVenda()), ...faqCortesia, ...faq(cargo.nome, site.concurso.previsaoEditalExibicao)]}
+    />
+  );
+}
+
+function ItemDaLista({ pergunta, resposta }: { pergunta: string; resposta: string }) {
+  return (
+    <details className="pt-faq group">
+      <summary className="pt-focus flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left text-lg font-semibold text-white">
+        {pergunta}
+        <Plus className="pt-faq-icon h-6 w-6 shrink-0 text-pt-gold transition-transform duration-200" aria-hidden />
+      </summary>
+      <p className="pb-6 pr-10 text-base leading-relaxed text-pt-silver">{resposta}</p>
+    </details>
+  );
 }
 
 export function ListaFaq({
   itens,
   alternada = true,
 }: {
-  itens: { pergunta: string; resposta: string }[];
+  itens: ItemFaq[];
   alternada?: boolean;
 }) {
   return (
     <Secao id="faq" alternada={alternada}>
       <Titulo branco="Perguntas" dourado="frequentes" className="text-6xl sm:text-7xl" />
       <div className="mx-auto mt-12 max-w-3xl divide-y divide-white/[0.07] border-y border-white/[0.07]">
-        {itens.map((f) => (
-          <details key={f.pergunta} className="pt-faq group">
-            <summary className="pt-focus flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left text-lg font-semibold text-white">
-              {f.pergunta}
-              <Plus className="pt-faq-icon h-6 w-6 shrink-0 text-pt-gold transition-transform duration-200" aria-hidden />
-            </summary>
-            <p className="pb-6 pr-10 text-base leading-relaxed text-pt-silver">{f.resposta}</p>
-          </details>
-        ))}
+        {itens.map((f) =>
+          f.cortesia ? (
+            <SoNaCortesia
+              key={f.pergunta}
+              depois={f.cortesia.depois ? <ItemDaLista pergunta={f.pergunta} resposta={f.cortesia.depois} /> : null}
+            >
+              <ItemDaLista pergunta={f.pergunta} resposta={f.resposta} />
+            </SoNaCortesia>
+          ) : (
+            <ItemDaLista key={f.pergunta} pergunta={f.pergunta} resposta={f.resposta} />
+          ),
+        )}
       </div>
     </Secao>
   );

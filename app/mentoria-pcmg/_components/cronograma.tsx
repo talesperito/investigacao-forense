@@ -1,7 +1,8 @@
 import { ArrowRight, Check, Gift } from 'lucide-react';
-import { chamadaDaPreVenda, faseDaPreVenda, preVenda } from '../_data/preVenda';
+import { chamadaDaPreVenda, cortesia, faseDaPreVenda, preVenda } from '../_data/preVenda';
 import { formatarBRL } from '../_data/pricing';
 import { site } from '../_data/site';
+import SoNaCortesia from './SoNaCortesia';
 import { Secao, Titulo } from './ui';
 
 // Cronograma transparente da pré-venda: o que existe em cada data.
@@ -119,10 +120,21 @@ export function Cronograma() {
         <div>
           <p className="font-display text-3xl uppercase tracking-[0.02em] text-white">A Fase 1 não conta no seu prazo</p>
           <p className="mt-2 text-lg leading-relaxed text-pt-silver">
-            Na pré-venda, o prazo do plano começa em {inicioCompleto}. Com 3 meses você estuda até{' '}
-            <strong className="text-white">{acessoAte['3m']}</strong>; com 6 meses, até{' '}
-            <strong className="text-white">{acessoAte['6m']}</strong>. Edital previsto para{' '}
-            {site.concurso.previsaoEditalExibicao}.
+            <SoNaCortesia
+              depois={
+                <>
+                  Na pré-venda, o prazo do plano começa em {inicioCompleto}. Com 3 meses você estuda até{' '}
+                  <strong className="text-white">{acessoAte['3m']}</strong>; com 6 meses, até{' '}
+                  <strong className="text-white">{acessoAte['6m']}</strong>.
+                </>
+              }
+            >
+              No plano de 3 meses, o prazo começa em {inicioCompleto} e você estuda até{' '}
+              <strong className="text-white">{acessoAte['3m']}</strong>. No plano de 6 meses, com a cortesia de
+              lançamento para compras aprovadas até {cortesia.compraAte}, o acesso vai até{' '}
+              <strong className="text-white">{cortesia.acessoAte}</strong>.
+            </SoNaCortesia>{' '}
+            Edital previsto para {site.concurso.previsaoEditalExibicao}.
           </p>
         </div>
       </div>

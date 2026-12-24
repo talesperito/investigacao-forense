@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { faqHub, faqPreVenda } from './_data/conteudo';
+import { faqCortesia, faqHub, faqPreVenda } from './_data/conteudo';
 import { faseDaPreVenda } from './_data/preVenda';
 import { Cronograma } from './_components/cronograma';
 import { site } from './_data/site';
@@ -41,7 +41,7 @@ export default function EntradaPlanoTatico() {
         <CarreirasLadoALado />
         <Garantia />
         <ListaFaq
-          itens={[...faqPreVenda(faseDaPreVenda()), ...faqHub(site.concurso.previsaoEditalExibicao)]}
+          itens={[...faqPreVenda(faseDaPreVenda()), ...faqCortesia, ...faqHub(site.concurso.previsaoEditalExibicao)]}
           alternada={false}
         />
         <ChamadaFinalHub />

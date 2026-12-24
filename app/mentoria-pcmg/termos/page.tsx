@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { preVenda } from '../_data/preVenda';
+import { cortesia, preVenda } from '../_data/preVenda';
 import { site } from '../_data/site';
 import { Campo, LinkLei, PaginaLegal } from '../_components/legal';
 
@@ -36,9 +36,9 @@ export default function Termos() {
         <strong>
           Compras na pré-venda (de {preVenda.abreCompleto} a {preVenda.ultimoDiaCompleto}):
         </strong>{' '}
-        o acesso é liberado quando a compra é aprovada, o prazo do plano começa a contar em {preVenda.inicioCompleto}/2027 e,
-        até essa data, as videoaulas e os materiais são publicados aos poucos. Assim, o plano de 3 meses vale até{' '}
-        {preVenda.acessoAte['3m']} e o de 6 meses, até {preVenda.acessoAte['6m']}.
+        o acesso é liberado quando a compra é aprovada e, até {preVenda.inicioCompleto}/2027, as videoaulas e os materiais são
+        publicados aos poucos. No plano de 3 meses, o prazo começa a contar em {preVenda.inicioCompleto}/2027 e vale até{' '}
+        {preVenda.acessoAte['3m']}. No plano de 6 meses, com a cortesia de lançamento, o acesso vai até {cortesia.acessoAte}.
       </p>
 
       <h2>Pagamento, garantia e reembolso</h2>

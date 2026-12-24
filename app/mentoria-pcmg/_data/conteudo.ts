@@ -5,7 +5,7 @@
 // em `emBreve`, separado e sem data (CDC, art. 30: a oferta obriga quem vende).
 // Situação conferida com o projeto da plataforma em 04/12/2026.
 
-import { explicacaoPreVenda, instrucaoCupom, preVenda, type Fase } from './preVenda';
+import { cortesia, explicacaoPreVenda, instrucaoCupom, preVenda, type Fase } from './preVenda';
 
 export const pilares = [
   {
@@ -208,8 +208,39 @@ export const origem = [
   'As questões mostram o que a banca cobra. Os números mostram onde você está errando. O mentor ajusta o caminho quando a rotina aperta. É essa combinação que transforma horas de estudo em pontos na prova.',
 ];
 
+export type ItemFaq = {
+  pergunta: string;
+  resposta: string;
+  /** Presente = `resposta` vale só durante a cortesia; depois vale `depois` (null = a pergunta sai). */
+  cortesia?: { depois: string | null };
+};
+
+// Perguntas sobre a cortesia do plano de 6 meses: saem sozinhas quando ela termina.
+export const faqCortesia: ItemFaq[] = [
+  {
+    pergunta: 'A cortesia vale para o plano de 3 meses?',
+    resposta: 'Não. Ela é exclusiva do plano de 6 meses.',
+    cortesia: { depois: null },
+  },
+  {
+    pergunta: 'Até quando posso comprar com a cortesia?',
+    resposta: `A compra do plano de 6 meses precisa ser aprovada até ${cortesia.compraAte}.`,
+    cortesia: { depois: null },
+  },
+  {
+    pergunta: 'O acesso vai até a data da prova?',
+    resposta: `Não necessariamente. Ele vai até ${cortesia.acessoAte}, qualquer que seja a data da prova, que ainda não foi definida.`,
+    cortesia: { depois: null },
+  },
+  {
+    pergunta: 'Já comprei o plano de 6 meses. Também recebo?',
+    resposta: `Sim. Quem já comprou esse plano também tem acesso até ${cortesia.acessoAte}.`,
+    cortesia: { depois: null },
+  },
+];
+
 // Perguntas da pré-venda: entram no topo do FAQ enquanto ela não encerra.
-export const faqPreVenda = (fase: Fase) =>
+export const faqPreVenda = (fase: Fase): ItemFaq[] =>
   fase === 'encerrada'
     ? []
     : [
@@ -223,7 +254,10 @@ export const faqPreVenda = (fase: Fase) =>
         },
         {
           pergunta: 'Quando começa a contar o prazo do meu plano?',
-          resposta: `Para quem compra na pré-venda, em ${preVenda.inicioCompleto}. O plano de 3 meses vale até ${preVenda.acessoAte['3m']} e o de 6 meses, até ${preVenda.acessoAte['6m']}. O período antes disso não é descontado.`,
+          resposta: `No plano de 3 meses, em ${preVenda.inicioCompleto}: vale até ${preVenda.acessoAte['3m']}, e o período antes disso não é descontado. No plano de 6 meses comprado até ${cortesia.compraAte}, o acesso começa assim que a compra é aprovada e vai até ${cortesia.acessoAte}.`,
+          cortesia: {
+            depois: `Para quem compra na pré-venda, em ${preVenda.inicioCompleto}. O plano de 3 meses vale até ${preVenda.acessoAte['3m']} e o de 6 meses, até ${preVenda.acessoAte['6m']}. O período antes disso não é descontado.`,
+          },
         },
         {
           pergunta: 'O roteiro de estudos da Fase 1 é personalizado?',
@@ -237,7 +271,7 @@ export const faqVideoaulas = {
   resposta: `${avisoVideoaulas} As videoaulas que existem ficam na Hotmart.`,
 };
 
-export const faq = (cargo: string, previsaoEdital: string) => [
+export const faq = (cargo: string, previsaoEdital: string): ItemFaq[] => [
   {
     pergunta: 'O edital da PCMG já saiu?',
     resposta: `Ainda não. O concurso foi autorizado no fim de 2026 e a previsão do edital é ${previsaoEdital}. Começar antes do edital é a vantagem: quando ele sair, as questões e a organização por tópicos são atualizadas para o edital oficial.`,
@@ -250,7 +284,8 @@ export const faq = (cargo: string, previsaoEdital: string) => [
   faqVideoaulas,
   {
     pergunta: 'Qual a diferença entre os planos?',
-    resposta: 'Só o tempo de acesso: 3 ou 6 meses. O conteúdo e o contato com o mentor são os mesmos nos dois.',
+    resposta: `Só o tempo de acesso: 3 ou 6 meses. No de 6 meses comprado até ${cortesia.compraAte}, o acesso vai até ${cortesia.acessoAte}. O conteúdo e o contato com o mentor são os mesmos nos dois.`,
+    cortesia: { depois: 'Só o tempo de acesso: 3 ou 6 meses. O conteúdo e o contato com o mentor são os mesmos nos dois.' },
   },
   {
     pergunta: 'Como recebo o acesso?',
