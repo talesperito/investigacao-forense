@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { beneficios, cargos, formatarNumero, ordemHub, type Cargo } from '../_data/cargos';
 import { pilares } from '../_data/conteudo';
-import { formatarBRL, planosVigentes } from '../_data/pricing';
+import { avisoDePreco, formatarBRL, planosVigentes } from '../_data/pricing';
 import { explicacaoPreVenda, faseDaPreVenda, preVenda } from '../_data/preVenda';
 import { PrecoNormalRiscado, SeloPreVenda } from './cronograma';
 import { site, whatsappUrl } from '../_data/site';
@@ -94,6 +94,7 @@ export function HeroHub() {
                   </span>
                   {preco.parcela ? (
                     <span className="mt-4 border-t border-white/[0.08] pt-4 text-base text-pt-silver">
+                      {avisoDePreco ? <span className="mb-1 block font-semibold text-white">{avisoDePreco}</span> : null}
                       <span className="block">{preco.cupom ? 'Pré-venda, a partir de' : 'Mentoria a partir de'}</span>
                       {preco.cupom ? <PrecoNormalRiscado parcela={preco.parcela.valorParcela} className="mt-2" /> : null}
                       <strong className="mt-1 block whitespace-nowrap font-display text-4xl font-normal leading-none text-white">
@@ -278,7 +279,7 @@ export function CarreirasLadoALado() {
 
       <p className="mx-auto mt-5 max-w-3xl text-center text-sm text-pt-muted">
         {faseDaPreVenda() !== 'encerrada'
-          ? `Pré-venda até ${preVenda.ultimoDiaCompleto}: ${preVenda.desconto}% de desconto digitando o cupom ${preVenda.cupom} no campo “Cupom de desconto”, na página de pagamento (o botão de compra não aplica o cupom sozinho). Valores com o cupom são aproximados; a Hotmart calcula o total no pagamento. Depois da pré-venda vale o preço cheio, riscado acima. ${explicacaoPreVenda} `
+          ? `Pré-venda até ${preVenda.ultimoDiaCompleto}: ${preVenda.desconto}% de desconto digitando o cupom ${preVenda.cupom} no campo “Cupom de desconto”, na página de pagamento (o botão de compra não aplica o cupom sozinho). Valores com o cupom são aproximados; a Hotmart calcula o total no pagamento. Depois da pré-venda, o desconto do cupom termina e os preços podem ser reajustados. ${explicacaoPreVenda} `
           : ''}
         Remuneração e benefícios são referências públicas da carreira e podem mudar com o novo edital.
       </p>

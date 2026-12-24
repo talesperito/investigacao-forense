@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import { ArrowUpRight, Check, Hammer, Info, Minus, MonitorSmartphone, ShieldCheck, UserRound } from 'lucide-react';
 import type { Cargo } from '../_data/cargos';
-import { comparativo, emBreve, origem, telasPlataforma } from '../_data/conteudo';
+import { comparativo, emBreve, origem, telasPlataforma, tutorIA } from '../_data/conteudo';
 import { site } from '../_data/site';
 import CalculadoraEdital from './CalculadoraEdital';
 import MiniSimulado from './MiniSimulado';
 import { Secao, SeloPendente, Titulo } from './ui';
+import VideoTela from './VideoTela';
 
 function Lead({ children }: { children: React.ReactNode }) {
   return <p className="mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed text-pt-silver">{children}</p>;
@@ -94,6 +95,41 @@ export function Comparativo() {
 
 /* ---------- Telas reais da plataforma ---------- */
 
+function MolduraCelular({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative w-full max-w-[300px] rounded-[2.6rem] border border-pt-gold/40 bg-[#050505] p-2.5 shadow-[0_40px_80px_-40px_rgba(139,30,15,0.7)]">
+      <div className="relative aspect-[9/17] overflow-hidden rounded-[2rem] bg-[#0f0f0f]">{children}</div>
+      <span className="absolute left-1/2 top-4 h-1.5 w-16 -translate-x-1/2 rounded-full bg-black/80" aria-hidden />
+    </div>
+  );
+}
+
+function DestaqueTutor() {
+  return (
+    <div className="pt-card mx-auto mt-16 grid max-w-4xl items-center gap-10 rounded-2xl p-6 sm:p-10 md:grid-cols-[300px_1fr] md:gap-12">
+      <div className="flex justify-center">
+        <MolduraCelular>
+          <VideoTela src={tutorIA.video} capa={tutorIA.capa} alt={tutorIA.alt} />
+        </MolduraCelular>
+      </div>
+      <div>
+        <p className="inline-block rounded-full bg-pt-gold px-4 py-1.5 text-sm font-extrabold text-pt-base">{tutorIA.selo}</p>
+        <Titulo as="h3" branco={tutorIA.titulo} dourado={tutorIA.tituloDourado} align="left" className="mt-4 text-5xl sm:text-6xl" />
+        <p className="mt-5 text-lg leading-relaxed text-pt-silver">{tutorIA.texto}</p>
+        <ul className="mt-6 space-y-3">
+          {tutorIA.itens.map((item) => (
+            <li key={item} className="flex gap-3 text-base leading-relaxed text-white/90">
+              <Check className="mt-1 h-5 w-5 shrink-0 text-pt-gold" strokeWidth={3} aria-hidden />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 border-t border-white/[0.07] pt-4 text-sm leading-relaxed text-pt-muted">{tutorIA.observacao}</p>
+      </div>
+    </div>
+  );
+}
+
 export function Plataforma() {
   return (
     <Secao id="plataforma" alternada>
@@ -106,25 +142,22 @@ export function Plataforma() {
           <li key={t.titulo}>
             <figure className="flex flex-col items-center text-center">
               {/* Moldura de celular: as capturas são mobile e mostram a página inteira; aparece o topo. */}
-              <div className="relative w-full max-w-[300px] rounded-[2.6rem] border border-pt-gold/40 bg-[#050505] p-2.5 shadow-[0_40px_80px_-40px_rgba(139,30,15,0.7)]">
-                <div className="relative aspect-[9/17] overflow-hidden rounded-[2rem] bg-[#0f0f0f]">
-                  {t.src ? (
-                    <Image
-                      src={t.src}
-                      alt={`${t.titulo} da área do aluno do Plano Tático`}
-                      fill
-                      sizes="300px"
-                      className="object-cover object-top"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-pt-muted">
-                      <MonitorSmartphone className="h-12 w-12 text-pt-gold/50" strokeWidth={1.25} aria-hidden />
-                      <p className="text-base">Tela em breve</p>
-                    </div>
-                  )}
-                </div>
-                <span className="absolute left-1/2 top-4 h-1.5 w-16 -translate-x-1/2 rounded-full bg-black/80" aria-hidden />
-              </div>
+              <MolduraCelular>
+                {t.src ? (
+                  <Image
+                    src={t.src}
+                    alt={`${t.titulo} da área do aluno do Plano Tático`}
+                    fill
+                    sizes="300px"
+                    className="object-cover object-top"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-pt-muted">
+                    <MonitorSmartphone className="h-12 w-12 text-pt-gold/50" strokeWidth={1.25} aria-hidden />
+                    <p className="text-base">Tela em breve</p>
+                  </div>
+                )}
+              </MolduraCelular>
               <figcaption className="mt-6 max-w-sm">
                 <p className="font-display text-3xl uppercase tracking-[0.02em] text-white">{t.titulo}</p>
                 <p className="mt-1 text-base leading-relaxed text-pt-muted">{t.texto}</p>
@@ -133,6 +166,9 @@ export function Plataforma() {
           </li>
         ))}
       </ul>
+
+      <DestaqueTutor />
+
       <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-pt-muted">
         Capturas da área do aluno com dados de demonstração. O visual da plataforma é próprio e pode receber ajustes.
       </p>
@@ -151,7 +187,7 @@ export function EmBreve() {
         <Info className="mt-0.5 h-5 w-5 shrink-0 text-pt-gold-light" aria-hidden />
         <p>{emBreve.aviso}</p>
       </div>
-      <ul className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
         {emBreve.itens.map((i) => (
           <li key={i.titulo} className="rounded-2xl border border-dashed border-white/15 p-6">
             <p className="inline-flex items-center gap-2 font-display text-2xl uppercase tracking-[0.02em] text-white/85">

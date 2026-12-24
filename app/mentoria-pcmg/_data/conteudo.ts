@@ -158,10 +158,8 @@ export const emBreve = {
   aviso:
     'Estas funcionalidades estão em desenvolvimento, ainda sem data de lançamento, e não fazem parte do que é entregue na compra. Compre pelo que já existe hoje.',
   itens: [
-    { titulo: 'Tutor IA', texto: 'Um assistente para tirar dúvidas de estudo a qualquer hora.' },
     { titulo: 'Cronograma personalizado', texto: 'Plano de estudos calculado pela sua rotina e pela data da prova.' },
     { titulo: 'Revisão programada', texto: 'O conteúdo volta no momento certo, antes de você esquecer.' },
-    { titulo: 'Apostilas em PDF', texto: 'Material de leitura com bizus e lei seca comentada.' },
   ],
 };
 
@@ -271,6 +269,12 @@ export const faqVideoaulas = {
   resposta: `${avisoVideoaulas} As videoaulas que existem ficam na Hotmart.`,
 };
 
+export const faqTutor: ItemFaq = {
+  pergunta: 'O Tutor IA substitui o mentor?',
+  resposta:
+    'Não. O Tutor tira dúvidas do material na hora, a qualquer momento. O mentor continua no seu WhatsApp para ajustar a rota, o ritmo e as prioridades do seu estudo.',
+};
+
 export const faq = (cargo: string, previsaoEdital: string): ItemFaq[] => [
   {
     pergunta: 'O edital da PCMG já saiu?',
@@ -279,9 +283,10 @@ export const faq = (cargo: string, previsaoEdital: string): ItemFaq[] => [
   {
     pergunta: 'O que está incluído na compra?',
     resposta:
-      'Questões inéditas comentadas alternativa por alternativa, organizadas pelos tópicos do edital, simulados com correção que explica os seus erros e mostra onde focar, painel de desempenho por disciplina, videoaulas em parte dos tópicos e contato com o mentor pelo WhatsApp, pelo período do plano escolhido.',
+      'Questões inéditas comentadas alternativa por alternativa, organizadas pelos tópicos do edital, simulados com correção que explica os seus erros e mostra onde focar, painel de desempenho por disciplina, videoaulas em parte dos tópicos, apostilas em PDF das matérias já publicadas, Tutor IA e contato com o mentor pelo WhatsApp, pelo período do plano escolhido.',
   },
   faqVideoaulas,
+  faqTutor,
   {
     pergunta: 'Qual a diferença entre os planos?',
     resposta: `Só o tempo de acesso: 3 ou 6 meses. No de 6 meses comprado até ${cortesia.compraAte}, o acesso vai até ${cortesia.acessoAte}. O conteúdo e o contato com o mentor são os mesmos nos dois.`,
@@ -300,7 +305,7 @@ export const faq = (cargo: string, previsaoEdital: string): ItemFaq[] => [
   {
     pergunta: 'As funcionalidades em desenvolvimento estão incluídas?',
     resposta:
-      'Não. Tutor IA, cronograma personalizado, revisão programada e apostilas estão em desenvolvimento, sem data, e não fazem parte da oferta atual. A compra inclui o que está em "Nos dois planos você recebe".',
+      'Não. Cronograma personalizado e revisão programada estão em desenvolvimento, sem data, e não fazem parte da oferta atual. A compra inclui o que está em "Nos dois planos você recebe".',
   },
   {
     pergunta: 'E se o conteúdo mudar quando o edital sair?',
@@ -381,10 +386,32 @@ export const telasPlataforma = [
   },
 ];
 
+// Destaque do Tutor IA, abaixo das telas. No ar para as três carreiras desde dez/2026.
+// Não prometer que ele responde sobre tudo nem que acerta sempre; os limites de uso são os da plataforma.
+export const tutorIA = {
+  selo: 'Novo',
+  titulo: 'Tutor IA:',
+  tituloDourado: 'tire a dúvida na hora',
+  texto:
+    'Pergunte com as suas palavras. O Tutor responde pelo material da sua mentoria e mostra de qual capítulo saiu a resposta.',
+  itens: [
+    'Responde pelas apostilas do seu cargo e pelo edital previsto',
+    'Mostra a fonte: um toque abre a apostila na parte certa',
+    'Conhece o seu desempenho e aponta os erros que você mais repete',
+    'Até 20 perguntas por dia',
+  ],
+  observacao:
+    'Até 300 perguntas a cada 30 dias. Responde sobre as matérias que já têm apostila publicada. As respostas são geradas por inteligência artificial e podem conter erros: a apostila e o edital são a referência.',
+  video: '/planotatico/telas/tutor-escuro.mp4',
+  capa: '/planotatico/telas/tutor-escuro.webp',
+  alt: 'Tutor IA na área do aluno do Plano Tático: pergunta sobre cadeia de custódia e a resposta do Tutor',
+};
+
 // Perguntas da página de entrada (/mentoria-pcmg). Escritas para quem ainda não escolheu a carreira;
 // redação diferente do FAQ das páginas de cargo, para as páginas não repetirem o mesmo texto.
 export const faqHub = (previsaoEdital: string) => [
   faqVideoaulas,
+  faqTutor,
   {
     pergunta: 'Qual carreira devo escolher?',
     resposta:

@@ -97,6 +97,10 @@ export function planosVigentes(slug: CargoSlug, fase: Fase): PlanoVigente[] {
   });
 }
 
+// Frase curta junto do preço, nos planos das três carreiras e nos cartões da página de entrada.
+// No dia do reajuste: mude os valores em `pricing` e deixe este texto vazio ('') para a frase sair.
+export const avisoDePreco: string = 'Preço promocional de lançamento';
+
 // O que está incluso em todos os planos (checklist abaixo dos cards).
 export const inclusoEmTodos = [
   'Questões inéditas comentadas alternativa por alternativa',
@@ -105,6 +109,8 @@ export const inclusoEmTodos = [
   'Correção que explica o seu erro e mostra onde focar',
   'Videoaulas em parte dos tópicos do edital',
   'Painel de desempenho por disciplina',
+  'Apostilas em PDF das matérias já publicadas',
+  'Tutor IA: tira dúvidas pelas apostilas e pelo edital previsto, com a fonte da resposta',
   'Contato direto com o mentor pelo WhatsApp',
   'Atualização para o edital oficial quando ele sair',
 ];

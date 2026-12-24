@@ -51,6 +51,8 @@ Thumbs.db
 *.pdf
 # Excecao: ebooks publicos servidos pelo site precisam ir para o deploy
 !public/ebooks/*.pdf
+# Excecao: videos curtos das telas da plataforma, servidos pela LP da mentoria
+!public/planotatico/telas/*.mp4
 
 # Pastas de Upload/Temp
 /uploads/

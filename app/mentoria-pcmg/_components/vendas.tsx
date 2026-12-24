@@ -41,7 +41,7 @@ import {
   resumo,
   rotina,
 } from '../_data/conteudo';
-import { formatarBRL, inclusoEmTodos, planosVigentes, type PlanoVigente } from '../_data/pricing';
+import { avisoDePreco, formatarBRL, inclusoEmTodos, planosVigentes, type PlanoVigente } from '../_data/pricing';
 import { chamadaDaPreVenda, cortesia, explicacaoPreVenda, faseDaPreVenda, preVenda } from '../_data/preVenda';
 import CupomPreVenda from './CupomPreVenda';
 import LinkCompra from './LinkCompra';
@@ -335,6 +335,7 @@ function CardPlano({ plano, cargo, destaque }: { plano: PlanoVigente; cargo: Car
       <p className="mt-2 text-base text-pt-muted">{plano.resumo}</p>
 
       <div className="my-7 border-y border-white/[0.07] py-6">
+        {avisoDePreco ? <p className="mb-3 text-base font-semibold text-white">{avisoDePreco}</p> : null}
         {plano.cupom ? (
           <>
             <p className="text-sm font-bold text-pt-gold-light">
