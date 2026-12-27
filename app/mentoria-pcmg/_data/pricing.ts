@@ -75,11 +75,11 @@ function planos(tres: Valores, seis: Valores, urls: LinksDoCargo): Plano[] {
 // Perito Criminal e Médico-Legista têm os mesmos valores, mas cada um tem os seus links.
 const valoresPeritoMedico = [
   { vista: 496.92, parcela: 41.41 },
-  { vista: 597, parcela: 49.75 },
+  { vista: 672, parcela: 56 },
 ] as const;
 
 export const pricing: Record<CargoSlug, Plano[]> = {
-  investigador: planos({ vista: 417, parcela: 34.75 }, { vista: 537, parcela: 44.75 }, links.investigador),
+  investigador: planos({ vista: 417, parcela: 34.75 }, { vista: 597, parcela: 49.75 }, links.investigador),
   'perito-criminal': planos(...valoresPeritoMedico, links['perito-criminal']),
   'medico-legista': planos(...valoresPeritoMedico, links['medico-legista']),
 };
