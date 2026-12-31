@@ -47,7 +47,7 @@ const dados = [
     tempo: '30 dias',
   },
   {
-    dado: 'Suas respostas às questões (também as dos exercícios de fixação), o tempo de cada resposta, a área escolhida, as aulas que você marcou como assistidas, os vídeos do YouTube que você marcou como vistos, as seções da apostila que você marcou como lidas e o seu desempenho',
+    dado: 'Suas respostas às questões (também as dos exercícios de fixação), o tempo de cada resposta, a área escolhida, as aulas que você marcou como assistidas, os vídeos do YouTube que você marcou como vistos, as seções da apostila que você marcou como lidas, os tópicos do edital que você marcou como já estudados e o seu desempenho',
     para: 'Oferecer o estudo, mostrar o seu progresso e permitir que o mentor acompanhe o seu desempenho para orientar você',
     base: 'Execução de contrato',
     tempo: 'Enquanto a conta existir, mesmo depois de um reembolso',
@@ -105,7 +105,7 @@ const dados = [
 export default function Privacidade() {
   const { responsavel, email, hospedagemPlataforma } = site.legal;
   return (
-    <PaginaLegal titulo="Política de privacidade">
+    <PaginaLegal titulo="Política de privacidade" atualizacao={site.legal.atualizacaoPrivacidade}>
       <p>
         Esta política explica, em linguagem simples, quais dados pessoais o Plano Tático usa, para quê, por quanto tempo e
         como você pode pedir acesso, correção ou exclusão. Ela vale para as páginas de apresentação da mentoria e para a
@@ -178,7 +178,7 @@ export default function Privacidade() {
           Na área do aluno, usamos <strong>um único cookie</strong>, o da sessão, necessário para você entrar. Ele não serve
           para propaganda.
         </li>
-        <li>A preferência de tema (claro ou escuro) fica guardada só no seu navegador.</li>
+        <li>A preferência de tema (claro ou escuro) e a simulação de acertos na tela do edital ficam guardadas só no seu navegador.</li>
         <li>
           Nas <strong>páginas de apresentação</strong>, mostramos um aviso de cookies na sua primeira visita. Só se você clicar
           em <strong>Aceitar</strong> carregamos as ferramentas de medição e de anúncios do <strong>Google</strong> (Tag Manager
@@ -281,7 +281,7 @@ export default function Privacidade() {
       <p>
         Se você pedir a exclusão da conta, apagamos o seu e-mail, o seu nome, a senha, as sessões, as suas respostas (também as
         dos flashcards, com as datas de revisão), as aulas marcadas como assistidas, os vídeos marcados como vistos, as seções
-        da apostila marcadas como lidas, as mensagens enviadas só para você e as datas de leitura, os simulados e as análises
+        da apostila marcadas como lidas, os tópicos do edital marcados como já estudados, as mensagens enviadas só para você e as datas de leitura, os simulados e as análises
         escritas pela inteligência artificial, as perguntas ao Tutor IA e as respostas, e o seu cronograma (as horas de
         estudo informadas, a meta e as marcações). Os dados da compra ficam guardados só pelo tempo exigido por lei, como
         explicado acima.

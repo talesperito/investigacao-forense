@@ -20,7 +20,7 @@ export const LinkLei = ({ href, children }: { href: string; children: React.Reac
   </a>
 );
 
-export function PaginaLegal({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+export function PaginaLegal({ titulo, atualizacao = site.legal.atualizacao, children }: { titulo: string; atualizacao?: string; children: React.ReactNode }) {
   return (
     <>
       <header className="border-b border-white/[0.06]">
@@ -36,7 +36,7 @@ export function PaginaLegal({ titulo, children }: { titulo: string; children: Re
         <article className="mx-auto max-w-3xl text-lg leading-relaxed text-pt-silver [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-4xl [&_h2]:uppercase [&_h2]:tracking-[0.02em] [&_h2]:text-white [&_li]:mt-2 [&_p]:mt-4 [&_strong]:text-white [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
           <h1 className="font-display text-6xl uppercase leading-none tracking-[0.01em] text-white sm:text-7xl">{titulo}</h1>
           <p className="!mt-3 text-base text-pt-muted">
-            Última atualização: <Campo valor={site.legal.atualizacao} rotulo="data da aprovação" />.
+            Última atualização: <Campo valor={atualizacao} rotulo="data da aprovação" />.
           </p>
           {children}
         </article>

@@ -92,7 +92,8 @@ export const site = {
   legal: {
     responsavel: 'Tales Giuliano Vieira', // pessoa física; CPF não é publicado (decisão do Tales)
     email: 'mentoriaplanotatico@gmail.com',
-    atualizacao: '24 de dezembro de 2026', // vale para termos e privacidade; atualize ao mexer em qualquer um
+    atualizacao: '24 de dezembro de 2026', // termos de uso; atualize ao mexer neles
+    atualizacaoPrivacidade: '31 de dezembro de 2026', // política de privacidade; atualize ao mexer nela
     hospedagemPlataforma: 'Hostinger (servidor no Brasil)',
   },
 
